@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react';
-import { MoveHorizontal } from 'lucide-react';
 import type { AnLabBundle } from '../types';
 
 interface DemoCasesTabProps {
@@ -28,43 +27,37 @@ export function DemoCasesTab({ data }: DemoCasesTabProps) {
   const cases: {
     key: CaseKey;
     title: string;
-    badge: string;
-    badgeCls: string;
+    status: string;
     desc: string;
   }[] = [
     {
       key: 'c00',
       title: '00 · Thành phẩm Vita Dream',
-      badge: 'ĐÃ LƯU GALLERY',
-      badgeCls: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-      desc: 'Ảnh nền bàn gỗ do Vita Dream (GPT Image 2.5 Sunburst) sinh riêng sạch chữ, sau đó ghép hũ thật đã khử viền trắng và đặt 4 lớp chữ Be Vietnam Pro chuẩn — không chữ đè chữ, không phủ scrim che nắp hũ.',
+      status: 'ĐÃ LƯU GALLERY',
+      desc: 'Ảnh nền bàn gỗ do Vita Dream (GPT Image 2.5 Sunburst) sinh riêng sạch chữ, sau đó ghép hũ thật đã khử viền trắng và đặt 4 lớp chữ chuẩn — không chữ đè chữ, không phủ tối che nắp hũ.',
     },
     {
       key: 'c01',
       title: '01 · Sửa lỗi kép C2 + C4',
-      badge: 'TỰ SỬA ĐẠT',
-      badgeCls: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+      status: 'TỰ SỬA ĐẠT',
       desc: 'Đầu vào dính đồng thời 2 lỗi: lệch vùng an toàn 9:16 (C2) và thiếu tương phản WCAG (C4). Bộ phát hiện bắt đủ cả 2 mã lỗi và bộ sửa tự xử lý sạch trong 1 vòng.',
     },
     {
       key: 'c02',
       title: '02 · Chuỗi hoàn tác thật',
-      badge: 'ROLLBACK THẬT',
-      badgeCls: 'border-teal-200 bg-teal-50 text-teal-800',
-      desc: 'Ca eval_10 minh chứng bộ điều phối không chấp nhận mù quáng: v0 lỗi → v1 tốt hơn → v2 thử nghiệm bị tệ hơn nên bị CHẶN & hoàn tác về v1 → v3 đạt chuẩn kỹ thuật.',
+      status: 'ROLLBACK THẬT',
+      desc: 'Ca eval_10 minh chứng bộ điều phối không chấp nhận mù quáng: v0 lỗi → v1 tốt hơn → v2 thử nghiệm bị tệ hơn nên bị chặn và hoàn tác về v1 → v3 đạt chuẩn kỹ thuật.',
     },
     {
       key: 'c03',
       title: '03 · Dừng chính sách A3',
-      badge: 'STOP_POLICY',
-      badgeCls: 'border-amber-300 bg-amber-50 text-amber-900',
-      desc: 'Đầu vào chứa câu chữ quảng cáo công dụng y tế cấm. Preflight gate chặn ngay từ đầu, dừng an toàn bằng STOP_POLICY và KHÔNG xuất ảnh (selected = None).',
+      status: 'STOP_POLICY',
+      desc: 'Đầu vào chứa câu chữ quảng cáo công dụng y tế cấm. Preflight gate chặn ngay từ đầu, dừng an toàn bằng STOP_POLICY và không xuất ảnh (selected = None).',
     },
     {
       key: 'c04',
       title: '04 · Giới hạn thực tế',
-      badge: 'STOP_NO_STRATEGY',
-      badgeCls: 'border-rose-200 bg-rose-50 text-rose-800',
+      status: 'STOP_NO_STRATEGY',
       desc: 'Ca eval_24/25 giữ nguyên trung thực trong bảng điểm 13/15: CTA bị đẩy sát mép trên trong khi chồng chữ dưới hết chỗ đơn lẻ. Hệ thống dừng sạch, gắn cờ người duyệt thay vì sửa bừa.',
     },
   ];
@@ -80,43 +73,42 @@ export function DemoCasesTab({ data }: DemoCasesTabProps) {
 
   return (
     <div className="space-y-6">
-      {/* Bộ chọn 5 tình huống */}
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
-        {cases.map((c) => (
-          <button
-            key={c.key}
-            type="button"
-            onClick={() => {
-              setSelected(c.key);
-              setMode(c.key === 'c03' || c.key === 'c04' ? 'annotated' : 'split');
-            }}
-            className={`rounded-lg border p-3 text-left transition ${
-              selected === c.key
-                ? 'border-teal-700 bg-teal-50/50 ring-1 ring-teal-700/20'
-                : 'border-zinc-200 bg-white hover:bg-zinc-50'
-            }`}
-          >
-            <span className={`inline-block rounded border px-1.5 py-0.5 text-[10px] font-bold ${c.badgeCls}`}>
-              {c.badge}
-            </span>
-            <p className="mt-1.5 text-xs font-bold text-zinc-900">{c.title}</p>
-          </button>
-        ))}
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
+        {cases.map((c) => {
+          const isCurrent = selected === c.key;
+          return (
+            <button
+              key={c.key}
+              type="button"
+              onClick={() => {
+                setSelected(c.key);
+                setMode(c.key === 'c03' || c.key === 'c04' ? 'annotated' : 'split');
+              }}
+              className={`border px-3 py-2.5 text-left transition-colors ${
+                isCurrent
+                  ? 'border-zinc-900 bg-zinc-100 text-zinc-950'
+                  : 'border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-50'
+              }`}
+              style={{ borderRadius: '3px' }}
+            >
+              <p className="font-mono text-[11px] text-zinc-600">{c.status}</p>
+              <p className={`mt-0.5 text-[14px] leading-snug ${isCurrent ? 'font-bold' : ''}`}>
+                {c.title}
+              </p>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Mô tả ngắn */}
-      <div className="rounded-lg border-l-4 border-teal-700 bg-zinc-50 px-4 py-3 text-sm text-zinc-800">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className={`rounded border px-2 py-0.5 text-xs font-bold ${active.badgeCls}`}>
-            {active.badge}
-          </span>
-          <strong>{active.title}</strong>
-        </div>
-        <p className="mt-1 text-sm leading-relaxed text-zinc-700">{active.desc}</p>
+      <div className="doc-note text-[15px] text-zinc-800">
+        <p>
+          <strong>{active.title}</strong>{' '}
+          <span className="font-mono text-[12px] text-zinc-600">[{active.status}]</span>
+        </p>
+        <p className="mt-1 text-zinc-700">{active.desc}</p>
       </div>
 
-      {/* Khu vực xem ảnh */}
-      <div className="panel flex flex-col items-center p-5">
+      <div className="doc-frame flex flex-col items-center p-5">
         {selected === 'c00' && img.out_bg && img.out_final && (
           <SplitViewer
             sliderRef={sliderRef}
@@ -132,12 +124,14 @@ export function DemoCasesTab({ data }: DemoCasesTabProps) {
 
         {selected === 'c01' && (
           <div className="flex w-full flex-col items-center gap-4">
-            <div className="inline-flex rounded-lg border border-zinc-200 bg-zinc-50 p-0.5">
+            <div className="inline-flex border border-zinc-300 bg-white" style={{ borderRadius: '3px' }}>
               <button
                 type="button"
                 onClick={() => setMode('split')}
-                className={`rounded-md px-3 py-1.5 text-xs font-semibold ${
-                  mode === 'split' ? 'bg-white text-zinc-900 shadow-sm' : 'text-zinc-600'
+                className={`px-3.5 py-1.5 text-[14px] ${
+                  mode === 'split'
+                    ? 'bg-zinc-900 font-bold text-white'
+                    : 'text-zinc-700 hover:bg-zinc-50'
                 }`}
               >
                 Kéo Trước / Sau
@@ -145,8 +139,10 @@ export function DemoCasesTab({ data }: DemoCasesTabProps) {
               <button
                 type="button"
                 onClick={() => setMode('annotated')}
-                className={`rounded-md px-3 py-1.5 text-xs font-semibold ${
-                  mode === 'annotated' ? 'bg-white text-zinc-900 shadow-sm' : 'text-zinc-600'
+                className={`border-l border-zinc-300 px-3.5 py-1.5 text-[14px] ${
+                  mode === 'annotated'
+                    ? 'bg-zinc-900 font-bold text-white'
+                    : 'text-zinc-700 hover:bg-zinc-50'
                 }`}
               >
                 Ảnh chú thích lỗi
@@ -168,7 +164,7 @@ export function DemoCasesTab({ data }: DemoCasesTabProps) {
               <img
                 src={img.d1_annotated}
                 alt="Chú thích sửa lỗi kép C2+C4"
-                className="max-h-[680px] rounded-lg border border-zinc-300"
+                className="max-h-[680px] border border-zinc-300"
               />
             ) : null}
           </div>
@@ -182,18 +178,19 @@ export function DemoCasesTab({ data }: DemoCasesTabProps) {
                   key={step}
                   type="button"
                   onClick={() => setRbStep(step)}
-                  className={`rounded-lg border px-3 py-1.5 text-xs font-semibold ${
+                  className={`border px-3 py-1.5 text-[14px] ${
                     rbStep === step
-                      ? 'border-teal-700 bg-teal-700 text-white'
-                      : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50'
+                      ? 'border-zinc-900 bg-zinc-900 font-bold text-white'
+                      : 'border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-50'
                   }`}
+                  style={{ borderRadius: '3px' }}
                 >
                   {step.toUpperCase()}
                   {step === 'v2' ? ' (bị chặn)' : step === 'v3' ? ' (đạt)' : ''}
                 </button>
               ))}
             </div>
-            <p className="text-xs font-medium text-zinc-600">{rbLabels[rbStep]}</p>
+            <p className="text-[14.5px] text-zinc-700">{rbLabels[rbStep]}</p>
             <img
               src={
                 rbStep === 'v0'
@@ -205,7 +202,7 @@ export function DemoCasesTab({ data }: DemoCasesTabProps) {
                       : img.d2_v3 || ''
               }
               alt={rbLabels[rbStep]}
-              className="aspect-[9/16] max-h-[620px] rounded-lg border border-zinc-300 object-cover"
+              className="aspect-[9/16] max-h-[620px] border border-zinc-300 object-cover"
             />
           </div>
         )}
@@ -214,21 +211,21 @@ export function DemoCasesTab({ data }: DemoCasesTabProps) {
           <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
             {img.d3_before && (
               <div className="flex flex-col items-center gap-2">
-                <span className="text-xs font-semibold text-zinc-600">Đầu vào vi phạm A3</span>
+                <span className="text-[14px] text-zinc-700">Đầu vào vi phạm A3</span>
                 <img
                   src={img.d3_before}
                   alt="Trước khi chặn chính sách A3"
-                  className="max-h-[560px] rounded-lg border border-zinc-300"
+                  className="max-h-[560px] border border-zinc-300"
                 />
               </div>
             )}
             {img.d3_annotated && (
               <div className="flex flex-col items-center gap-2">
-                <span className="text-xs font-semibold text-zinc-600">Phân tích chặn STOP_POLICY</span>
+                <span className="text-[14px] text-zinc-700">Phân tích chặn STOP_POLICY</span>
                 <img
                   src={img.d3_annotated}
                   alt="Chú thích dừng chính sách A3"
-                  className="max-h-[560px] rounded-lg border border-zinc-300"
+                  className="max-h-[560px] border border-zinc-300"
                 />
               </div>
             )}
@@ -239,21 +236,21 @@ export function DemoCasesTab({ data }: DemoCasesTabProps) {
           <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
             {img.d4_before && (
               <div className="flex flex-col items-center gap-2">
-                <span className="text-xs font-semibold text-zinc-600">Đầu vào eval_24/25</span>
+                <span className="text-[14px] text-zinc-700">Đầu vào eval_24/25</span>
                 <img
                   src={img.d4_before}
                   alt="Đầu vào giới hạn STOP_NO_STRATEGY"
-                  className="max-h-[560px] rounded-lg border border-zinc-300"
+                  className="max-h-[560px] border border-zinc-300"
                 />
               </div>
             )}
             {img.d4_annotated && (
               <div className="flex flex-col items-center gap-2">
-                <span className="text-xs font-semibold text-zinc-600">Giải thích lý do dừng an toàn</span>
+                <span className="text-[14px] text-zinc-700">Giải thích lý do dừng an toàn</span>
                 <img
                   src={img.d4_annotated}
                   alt="Chú thích giới hạn STOP_NO_STRATEGY"
-                  className="max-h-[560px] rounded-lg border border-zinc-300"
+                  className="max-h-[560px] border border-zinc-300"
                 />
               </div>
             )}
@@ -287,7 +284,7 @@ function SplitViewer({
     <div className="flex flex-col items-center gap-2">
       <div
         ref={sliderRef}
-        className="relative aspect-[9/16] w-[320px] max-w-full select-none overflow-hidden rounded-lg border border-zinc-300 bg-zinc-100 sm:w-[360px]"
+        className="relative aspect-[9/16] w-[320px] max-w-full select-none overflow-hidden border border-zinc-400 bg-zinc-100 sm:w-[360px]"
         style={{ touchAction: 'none' }}
         onPointerDown={(e) => {
           dragging.current = true;
@@ -310,21 +307,23 @@ function SplitViewer({
           <img src={beforeUrl} alt={beforeLabel} draggable={false} className="h-full w-full object-cover" />
         </div>
         <div
-          className="pointer-events-none absolute inset-y-0 w-0.5 bg-teal-600"
+          className="pointer-events-none absolute inset-y-0 w-0.5 bg-zinc-900"
           style={{ left: `${splitPct}%` }}
         >
-          <div className="absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-teal-700 bg-white text-teal-700 shadow">
-            <MoveHorizontal className="h-4 w-4" />
+          <div className="absolute left-1/2 top-1/2 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-zinc-900 bg-white font-mono text-[12px] text-zinc-900">
+            ↔
           </div>
         </div>
-        <span className="pointer-events-none absolute left-2 top-2 rounded bg-black/75 px-2 py-0.5 text-[10px] font-semibold text-white">
+        <span className="pointer-events-none absolute left-2 top-2 bg-zinc-900/80 px-2 py-0.5 text-[12px] text-white">
           {beforeLabel}
         </span>
-        <span className="pointer-events-none absolute right-2 top-2 rounded bg-teal-800/90 px-2 py-0.5 text-[10px] font-semibold text-white">
+        <span className="pointer-events-none absolute right-2 top-2 bg-zinc-900/80 px-2 py-0.5 text-[12px] text-white">
           {afterLabel}
         </span>
       </div>
-      <p className="text-xs text-zinc-500">Kéo thanh dọc trái/phải để đối chiếu ảnh thật từ Vita Dream AN-Lab.</p>
+      <p className="text-[13.5px] text-zinc-600">
+        Kéo thanh dọc trái/phải để đối chiếu ảnh thật từ Vita Dream AN-Lab.
+      </p>
     </div>
   );
 }
