@@ -1,0 +1,2491 @@
+{
+  "generated_by": "pipeline/run_benchmark.py",
+  "option": "A — Self-correcting creative pipeline",
+  "target_platform": "https://dream.vita.day/",
+  "one_line_comment": "A — Tách ảnh nền khỏi chữ/logo khóa, kiểm định bằng CV + WinRT OCR + so khớp sản phẩm gốc và chủ động đẩy người duyệt khi gặp lỗi nặng (sai sản phẩm hoặc ảnh quá mờ).",
+  "campaigns": [
+    {
+      "id": "gung_doitim",
+      "name": "Thiên Tâm Phúc",
+      "display_name": "Viên Ngậm Gừng - Dồi Tím",
+      "campaign_title": "Vị Gừng Ấm Thơm Từng Viên Nhỏ",
+      "format": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "layout_template": "reels_product_lock",
+      "is_escalation_demo": false,
+      "final_status": "PASS",
+      "case_note": "Khung hình trích từ video AI thực tế (V04) bị lỗi chữ trên bao bì → hệ thống tự phát hiện qua OCR & độ khớp sản phẩm, ghép lại hũ gốc chuẩn và khóa chữ trong vùng an toàn 9:16.",
+      "reference_image_url": "./cases/gung_doitim_ref.jpg",
+      "palette": {
+        "primary": "#1B5E20",
+        "secondary": "#132A1E",
+        "accent": "#FAF5E4",
+        "neutral": "#8B1E2D",
+        "cta_text": "#FAF5E4",
+        "official_tokens": [
+          "#1B5E20",
+          "#132A1E",
+          "#FAF5E4",
+          "#8B1E2D",
+          "#C8963E",
+          "#2E7D32"
+        ]
+      },
+      "copy": {
+        "kicker": "THIÊN TÂM PHÚC · THẢO MỘC THIÊN NHIÊN",
+        "headline": "Vị Gừng Ấm Thơm Từng Viên Nhỏ",
+        "subhead": "Dịu họng · Giảm ho · Hũ 100g tiện mang theo",
+        "cta": "Đặt ngay hũ 100g",
+        "badge": "THIÊN TÂM PHÚC"
+      },
+      "safe_zone": {
+        "top": 0.14,
+        "bottom": 0.24,
+        "left": 0.06,
+        "right": 0.15,
+        "platform_label": "Reels / TikTok 9:16 (vùng an toàn giữa màn hình)",
+        "danger_rects": [
+          {
+            "label": "Thanh tiêu đề phía trên",
+            "box": [
+              0.0,
+              0.0,
+              1.0,
+              0.14
+            ]
+          },
+          {
+            "label": "Thanh chú thích / âm thanh phía dưới",
+            "box": [
+              0.0,
+              0.76,
+              1.0,
+              0.24
+            ]
+          },
+          {
+            "label": "Lề cắt trái",
+            "box": [
+              0.0,
+              0.14,
+              0.06,
+              0.62
+            ]
+          },
+          {
+            "label": "Cột nút tương tác / lề phải",
+            "box": [
+              0.85,
+              0.14,
+              0.15,
+              0.62
+            ]
+          }
+        ]
+      },
+      "score_gain": 24.3,
+      "best_iteration": 2,
+      "regressions_blocked": 1,
+      "total_extra_credits": 1.0,
+      "iterations": [
+        {
+          "iteration": 0,
+          "label": "Vòng 0 · Bản nháp đầu vào",
+          "subtitle": "Kiểm định pixel & OCR trực tiếp (FAIL · 65.4 điểm)",
+          "model_used": "Hailuo / Vita Dream Video Frame",
+          "image_url": "./cases/gung_doitim_iter0.jpg",
+          "credits_cumulative": 0.0,
+          "action_taken": "Chỉ kiểm định, chưa sửa đổi.",
+          "operators_executed": [],
+          "guard": {
+            "accepted": true,
+            "event": "INITIAL_BASELINE",
+            "label_vi": "Mốc ban đầu",
+            "best_iteration": 0
+          },
+          "route_decision": {
+            "selected_operators": [
+              "LOCKED_PRODUCT_COMPOSITE",
+              "ADAPTIVE_SCRIM_INJECTION",
+              "PROGRAMMATIC_DECOUPLE_COMPOSITE"
+            ],
+            "primary_operator": "LOCKED_PRODUCT_COMPOSITE",
+            "defect_codes": [
+              "PRODUCT_IDENTITY_DRIFT",
+              "CONTRAST_FAIL",
+              "TYPOGRAPHY_OCR_FAIL"
+            ],
+            "rationale": [
+              "Sản phẩm / bao bì bị lệch hoặc sai chữ → thay bằng ảnh sản phẩm gốc đã khóa trên nền sạch.",
+              "Độ tương phản chữ/nền dưới WCAG AA (4.5:1) → phủ lớp chuyển sắc tối dần vòng lặp kín tới khi đạt ≥ 7.0:1 (0 credit).",
+              "Chữ truyền thông khó đọc hoặc thiếu → vẽ chữ tiếng Việt UTF-8 bằng font hệ thống sắc nét tách rời ảnh nền (0 credit)."
+            ],
+            "estimated_extra_credits": 1.0,
+            "escalate_human": false
+          },
+          "audit": {
+            "composite_score": 65.4,
+            "verdict": "FAIL",
+            "p0_count": 2,
+            "p1_count": 1,
+            "p2_count": 0,
+            "scores": {
+              "brand_color": 83.5,
+              "contrast": 31.0,
+              "safe_zone": 92.7,
+              "ocr_typography": 70.8,
+              "product_identity": 39.0,
+              "visual_quality": 91.7
+            },
+            "metrics": {
+              "avg_delta_e": 23.839,
+              "min_wcag_ratio": 1.47,
+              "danger_edge_ratio": 0.027,
+              "sharpness_laplacian": 604.0,
+              "artifact_ratio": 0.0,
+              "product_similarity": 0.487,
+              "ocr_product_recall": 1.0,
+              "ocr_copy_recall": 0.4
+            },
+            "extracted_palette_hex": [
+              "#551D1D",
+              "#D4C9CB",
+              "#605E46",
+              "#A68B7E",
+              "#A06230"
+            ],
+            "extracted_palette_weights": [
+              0.201,
+              0.179,
+              0.176,
+              0.171,
+              0.153
+            ],
+            "zone_contrasts": [
+              {
+                "zone": "Tiêu đề phía trên",
+                "fg_hex": "#FAF5E4",
+                "bg_hex": "#4D5741",
+                "ratio": 6.99,
+                "passes_aa": true,
+                "passes_aaa": false,
+                "box": [
+                  0.06,
+                  0.14,
+                  0.78,
+                  0.14
+                ]
+              },
+              {
+                "zone": "Mô tả & nút CTA",
+                "fg_hex": "#FAF5E4",
+                "bg_hex": "#D3C8DC",
+                "ratio": 1.47,
+                "passes_aa": false,
+                "passes_aaa": false,
+                "box": [
+                  0.06,
+                  0.62,
+                  0.78,
+                  0.13
+                ]
+              }
+            ],
+            "ocr_report": {
+              "raw_text": "h THIÉN TAM PHÜc GdFNG • DOI TiM GijNG - DOI TiM • Am diu hpng Z.-so • TuriN rm)c Vién Ngåm GÜNG - DOI TIM Guna Dét ngay",
+              "normalized_text": "H THIEN TAM PHUC GDFNG • DOI TIM GIJNG - DOI TIM • AM DIU HPNG Z.-SO • TURIN RM)C VIEN NGAM GUNG - DOI TIM GUNA DET NGAY",
+              "snippet": "h THIÉN TAM PHÜc GdFNG • DOI TiM GijNG - DOI TiM • Am diu hpng Z.-so • TuriN rm)c Vién Ngåm GÜNG - DOI TIM Guna Dét ngay",
+              "matched_product_tokens": [
+                "DOI",
+                "GUNG",
+                "NGAM",
+                "PHUC",
+                "TAM",
+                "THIEN",
+                "TIM",
+                "VIEN"
+              ],
+              "expected_product_tokens": [
+                "THIEN",
+                "TAM",
+                "PHUC",
+                "VIEN",
+                "NGAM",
+                "GUNG",
+                "DOI",
+                "TIM"
+              ],
+              "product_token_recall": 1.0,
+              "matched_copy_tokens": [
+                "AM",
+                "GUNG"
+              ],
+              "expected_copy_tokens": [
+                "GUNG",
+                "AM",
+                "THOM",
+                "DAT",
+                "100G"
+              ],
+              "copy_token_recall": 0.4,
+              "corrupt_hits": []
+            },
+            "product_match": {
+              "available": true,
+              "similarity": 0.487,
+              "hsv_corr": 0.232,
+              "orb_good_matches": 37,
+              "orb_score": 0.822,
+              "ncc_corr": 0.0,
+              "product_token_recall": 1.0,
+              "roi": [
+                0.14,
+                0.24,
+                0.72,
+                0.4
+              ]
+            },
+            "defects": [
+              {
+                "id": "PROD-01",
+                "code": "PRODUCT_IDENTITY_DRIFT",
+                "severity": "P0",
+                "category": "nhan_dien_san_pham",
+                "message": "Sản phẩm / chủ thể lệch so với ảnh gốc Thiên Tâm Phúc (độ khớp 49%, ORB khớp 37 điểm, OCR nhãn khớp 100%).",
+                "metric_value": "49% khớp",
+                "target_value": "≥ 46% & đủ nhãn",
+                "box": [
+                  0.14,
+                  0.24,
+                  0.72,
+                  0.4
+                ],
+                "source": "CV (ORB+NCC+OCR)",
+                "recommended_action": "LOCKED_PRODUCT_COMPOSITE"
+              },
+              {
+                "id": "WCAG-2",
+                "code": "CONTRAST_FAIL",
+                "severity": "P0",
+                "category": "tuong_phan",
+                "message": "Vùng 'Mô tả & nút CTA' chỉ đạt tương phản 1.47:1 (#FAF5E4 trên nền #D3C8DC), dưới chuẩn dễ đọc WCAG AA (4.5:1).",
+                "metric_value": "1.47:1",
+                "target_value": "≥ 4.5:1 (AA)",
+                "box": [
+                  0.06,
+                  0.62,
+                  0.78,
+                  0.13
+                ],
+                "source": "CV (WCAG 2.1)",
+                "recommended_action": "ADAPTIVE_SCRIM_INJECTION"
+              },
+              {
+                "id": "OCR-COPY-01",
+                "code": "TYPOGRAPHY_OCR_FAIL",
+                "severity": "P1",
+                "category": "ocr_chu",
+                "message": "Nội dung truyền thông khó đọc hoặc thiếu chữ (OCR khớp 2/5 từ khóa chính).",
+                "metric_value": "40% copy",
+                "target_value": "≥ 50%",
+                "box": [
+                  0.06,
+                  0.14,
+                  0.78,
+                  0.16
+                ],
+                "source": "WinRT OCR",
+                "recommended_action": "PROGRAMMATIC_DECOUPLE_COMPOSITE"
+              }
+            ],
+            "vlm_notes": [],
+            "metadata": {
+              "engine": "DreamGuard Pixel CV + WinRT OCR v2.0",
+              "metadata_shortcuts": false
+            }
+          }
+        },
+        {
+          "iteration": 1,
+          "label": "Vòng 1 · Chặn tụt điểm",
+          "subtitle": "Ghép ảnh sản phẩm gốc đã khóa lên nền sạch",
+          "model_used": "Khóa ảnh hũ gốc + Ghép hậu kỳ",
+          "image_url": "./cases/gung_doitim_iter1.jpg",
+          "credits_cumulative": 1.0,
+          "action_taken": "Ghép ảnh sản phẩm gốc đã khóa lên nền sạch",
+          "operators_executed": [
+            "LOCKED_PRODUCT_COMPOSITE"
+          ],
+          "guard": {
+            "accepted": false,
+            "event": "REGRESSION_BLOCKED",
+            "label_vi": "Bước trung gian (đã khóa sản phẩm gốc, chờ phủ scrim & chữ)",
+            "detail": "Chặn tụt điểm (bản mới 73.9/P0=3 kém hơn bản 0: 65.4/P0=2) — hoàn tác về vòng 0.",
+            "best_iteration": 0
+          },
+          "route_decision": {
+            "selected_operators": [
+              "ADAPTIVE_SCRIM_INJECTION",
+              "PROGRAMMATIC_DECOUPLE_COMPOSITE"
+            ],
+            "primary_operator": "ADAPTIVE_SCRIM_INJECTION",
+            "defect_codes": [
+              "TYPOGRAPHY_OCR_FAIL",
+              "CONTRAST_FAIL"
+            ],
+            "rationale": [
+              "Đã khóa hũ sản phẩm gốc — chuyển sang vòng 2 để phủ scrim WCAG và vẽ chữ tiếng Việt rõ nét."
+            ],
+            "estimated_extra_credits": 0.0,
+            "escalate_human": false
+          },
+          "audit": {
+            "composite_score": 73.9,
+            "verdict": "FAIL",
+            "p0_count": 3,
+            "p1_count": 0,
+            "p2_count": 0,
+            "scores": {
+              "brand_color": 93.1,
+              "contrast": 26.4,
+              "safe_zone": 91.7,
+              "ocr_typography": 62.4,
+              "product_identity": 99.0,
+              "visual_quality": 94.3
+            },
+            "metrics": {
+              "avg_delta_e": 18.49,
+              "min_wcag_ratio": 1.65,
+              "danger_edge_ratio": 0.037,
+              "sharpness_laplacian": 1253.1,
+              "artifact_ratio": 0.055,
+              "product_similarity": 0.983,
+              "ocr_product_recall": 0.75,
+              "ocr_copy_recall": 0.2
+            },
+            "extracted_palette_hex": [
+              "#D9BB92",
+              "#BC7F45",
+              "#9A622F",
+              "#DDA856",
+              "#F5ECDD"
+            ],
+            "extracted_palette_weights": [
+              0.236,
+              0.209,
+              0.197,
+              0.143,
+              0.138
+            ],
+            "zone_contrasts": [
+              {
+                "zone": "Tiêu đề phía trên",
+                "fg_hex": "#FAF5E4",
+                "bg_hex": "#D8BD9B",
+                "ratio": 1.65,
+                "passes_aa": false,
+                "passes_aaa": false,
+                "box": [
+                  0.06,
+                  0.14,
+                  0.78,
+                  0.14
+                ]
+              },
+              {
+                "zone": "Mô tả & nút CTA",
+                "fg_hex": "#FAF5E4",
+                "bg_hex": "#D8A06A",
+                "ratio": 2.1,
+                "passes_aa": false,
+                "passes_aaa": false,
+                "box": [
+                  0.06,
+                  0.62,
+                  0.78,
+                  0.13
+                ]
+              }
+            ],
+            "ocr_report": {
+              "raw_text": "TÄwu P1-1Üc- GONG — THIÉN TAM PHCC' THÅO Méc THIÉN NHIÉN Vién Ngam GÜNG - TIM D'U HONG - GIÅM HO - DÅY DdM tr4tiéu Kh6i IN,g WI Hinh anh minh hqa",
+              "normalized_text": "TAWU P1-1UC- GONG — THIEN TAM PHCC' THAO MEC THIEN NHIEN VIEN NGAM GUNG - TIM D'U HONG - GIAM HO - DAY DDM TR4TIEU KH6I IN,G WI HINH ANH MINH HQA",
+              "snippet": "TÄwu P1-1Üc- GONG — THIÉN TAM PHCC' THÅO Méc THIÉN NHIÉN Vién Ngam GÜNG - TIM D'U HONG - GIÅM HO - DÅY DdM tr4tiéu Kh6i IN,g WI Hinh anh minh hqa",
+              "matched_product_tokens": [
+                "GUNG",
+                "NGAM",
+                "TAM",
+                "THIEN",
+                "TIM",
+                "VIEN"
+              ],
+              "expected_product_tokens": [
+                "THIEN",
+                "TAM",
+                "PHUC",
+                "VIEN",
+                "NGAM",
+                "GUNG",
+                "DOI",
+                "TIM"
+              ],
+              "product_token_recall": 0.75,
+              "matched_copy_tokens": [
+                "GUNG"
+              ],
+              "expected_copy_tokens": [
+                "GUNG",
+                "AM",
+                "THOM",
+                "DAT",
+                "100G"
+              ],
+              "copy_token_recall": 0.2,
+              "corrupt_hits": []
+            },
+            "product_match": {
+              "available": true,
+              "similarity": 0.983,
+              "hsv_corr": 0.978,
+              "orb_good_matches": 696,
+              "orb_score": 1.0,
+              "ncc_corr": 0.956,
+              "product_token_recall": 0.75,
+              "roi": [
+                0.14,
+                0.24,
+                0.72,
+                0.4
+              ]
+            },
+            "defects": [
+              {
+                "id": "OCR-COPY-01",
+                "code": "TYPOGRAPHY_OCR_FAIL",
+                "severity": "P0",
+                "category": "ocr_chu",
+                "message": "Nội dung truyền thông khó đọc hoặc thiếu chữ (OCR khớp 1/5 từ khóa chính).",
+                "metric_value": "20% copy",
+                "target_value": "≥ 50%",
+                "box": [
+                  0.06,
+                  0.14,
+                  0.78,
+                  0.16
+                ],
+                "source": "WinRT OCR",
+                "recommended_action": "PROGRAMMATIC_DECOUPLE_COMPOSITE"
+              },
+              {
+                "id": "WCAG-1",
+                "code": "CONTRAST_FAIL",
+                "severity": "P0",
+                "category": "tuong_phan",
+                "message": "Vùng 'Tiêu đề phía trên' chỉ đạt tương phản 1.65:1 (#FAF5E4 trên nền #D8BD9B), dưới chuẩn dễ đọc WCAG AA (4.5:1).",
+                "metric_value": "1.65:1",
+                "target_value": "≥ 4.5:1 (AA)",
+                "box": [
+                  0.06,
+                  0.14,
+                  0.78,
+                  0.14
+                ],
+                "source": "CV (WCAG 2.1)",
+                "recommended_action": "ADAPTIVE_SCRIM_INJECTION"
+              },
+              {
+                "id": "WCAG-2",
+                "code": "CONTRAST_FAIL",
+                "severity": "P0",
+                "category": "tuong_phan",
+                "message": "Vùng 'Mô tả & nút CTA' chỉ đạt tương phản 2.10:1 (#FAF5E4 trên nền #D8A06A), dưới chuẩn dễ đọc WCAG AA (4.5:1).",
+                "metric_value": "2.10:1",
+                "target_value": "≥ 4.5:1 (AA)",
+                "box": [
+                  0.06,
+                  0.62,
+                  0.78,
+                  0.13
+                ],
+                "source": "CV (WCAG 2.1)",
+                "recommended_action": "ADAPTIVE_SCRIM_INJECTION"
+              }
+            ],
+            "vlm_notes": [],
+            "metadata": {
+              "engine": "DreamGuard Pixel CV + WinRT OCR v2.0",
+              "metadata_shortcuts": false
+            }
+          }
+        },
+        {
+          "iteration": 2,
+          "label": "Vòng 2 · Tự sửa theo định tuyến",
+          "subtitle": "Phủ lớp chuyển sắc scrim đạt chuẩn WCAG ≥ 7.0:1 + Vẽ chữ tiếng Việt UTF-8 sắc nét tách khỏ…",
+          "model_used": "Hậu kỳ CV cục bộ (0 credit)",
+          "image_url": "./cases/gung_doitim_iter2.jpg",
+          "credits_cumulative": 1.0,
+          "action_taken": "Phủ lớp chuyển sắc scrim đạt chuẩn WCAG ≥ 7.0:1 + Vẽ chữ tiếng Việt UTF-8 sắc nét tách khỏi ảnh nền",
+          "operators_executed": [
+            "ADAPTIVE_SCRIM_INJECTION",
+            "PROGRAMMATIC_DECOUPLE_COMPOSITE"
+          ],
+          "guard": {
+            "accepted": true,
+            "event": "ACCEPTED",
+            "label_vi": "Chấp nhận (+24.3 điểm)",
+            "best_iteration": 2
+          },
+          "route_decision": {
+            "selected_operators": [
+              "APPROVE_PASS"
+            ],
+            "primary_operator": "APPROVE_PASS",
+            "defect_codes": [],
+            "rationale": [
+              "Đạt toàn bộ kiểm định pixel, OCR và nhận diện sản phẩm — sẵn sàng lưu thư viện."
+            ],
+            "estimated_extra_credits": 0.0,
+            "escalate_human": false
+          },
+          "audit": {
+            "composite_score": 89.7,
+            "verdict": "PASS",
+            "p0_count": 0,
+            "p1_count": 1,
+            "p2_count": 0,
+            "scores": {
+              "brand_color": 93.4,
+              "contrast": 91.2,
+              "safe_zone": 98.0,
+              "ocr_typography": 70.8,
+              "product_identity": 98.2,
+              "visual_quality": 95.2
+            },
+            "metrics": {
+              "avg_delta_e": 18.322,
+              "min_wcag_ratio": 7.21,
+              "danger_edge_ratio": 0.023,
+              "sharpness_laplacian": 1488.6,
+              "artifact_ratio": 0.042,
+              "product_similarity": 0.958,
+              "ocr_product_recall": 0.875,
+              "ocr_copy_recall": 0.4
+            },
+            "extracted_palette_hex": [
+              "#3D4328",
+              "#956336",
+              "#C58940",
+              "#BEAA91",
+              "#EBC47E"
+            ],
+            "extracted_palette_weights": [
+              0.327,
+              0.224,
+              0.155,
+              0.103,
+              0.095
+            ],
+            "zone_contrasts": [
+              {
+                "zone": "Tiêu đề phía trên",
+                "fg_hex": "#FAF5E4",
+                "bg_hex": "#394A3C",
+                "ratio": 8.67,
+                "passes_aa": true,
+                "passes_aaa": true,
+                "box": [
+                  0.068,
+                  0.14,
+                  0.759,
+                  0.055
+                ]
+              },
+              {
+                "zone": "Mô tả & nút CTA",
+                "fg_hex": "#FAF5E4",
+                "bg_hex": "#4A4B33",
+                "ratio": 8.21,
+                "passes_aa": true,
+                "passes_aaa": true,
+                "box": [
+                  0.068,
+                  0.63,
+                  0.759,
+                  0.059
+                ]
+              },
+              {
+                "zone": "Nút CTA",
+                "fg_hex": "#FAF5E4",
+                "bg_hex": "#1B5E20",
+                "ratio": 7.21,
+                "passes_aa": true,
+                "passes_aaa": true,
+                "box": [
+                  0.068,
+                  0.66,
+                  0.306,
+                  0.029
+                ]
+              }
+            ],
+            "ocr_report": {
+              "raw_text": "THIÉN TÄM PHüc THÅO Möc THIÉN NHIÉN Vi Girng Äm Thdm Tüng Vién NhÖ TÄwu PI-1Üc- GONG — THIÉN TAM PHCC' THÅO Méc THIÉN NHIÉN Vién Ngam GÜNG - TIM D'U HONG - GIÅM HO - DÅY DdM tr4tiéu Kh6i IN,g WI Diu hpng • Giåm ho • Hü IOOg tien mang theo Döt ngay hü IOOg Hinh anh minh hqa",
+              "normalized_text": "THIEN TAM PHUC THAO MOC THIEN NHIEN VI GIRNG AM THDM TUNG VIEN NHO TAWU PI-1UC- GONG — THIEN TAM PHCC' THAO MEC THIEN NHIEN VIEN NGAM GUNG - TIM D'U HONG - GIAM HO - DAY DDM TR4TIEU KH6I IN,G WI DIU HPNG • GIAM HO • HU IOOG TIEN MANG THEO DOT NGAY HU IOOG HINH ANH MINH HQA",
+              "snippet": "THIÉN TÄM PHüc THÅO Möc THIÉN NHIÉN Vi Girng Äm Thdm Tüng Vién NhÖ TÄwu PI-1Üc- GONG — THIÉN TAM PHCC' THÅO Méc THIÉN NHIÉN Vién Ngam GÜNG - TIM D'U HONG - GIÅM HO - DÅY DdM tr4tié…",
+              "matched_product_tokens": [
+                "GUNG",
+                "NGAM",
+                "PHUC",
+                "TAM",
+                "THIEN",
+                "TIM",
+                "VIEN"
+              ],
+              "expected_product_tokens": [
+                "THIEN",
+                "TAM",
+                "PHUC",
+                "VIEN",
+                "NGAM",
+                "GUNG",
+                "DOI",
+                "TIM"
+              ],
+              "product_token_recall": 0.875,
+              "matched_copy_tokens": [
+                "AM",
+                "GUNG"
+              ],
+              "expected_copy_tokens": [
+                "GUNG",
+                "AM",
+                "THOM",
+                "DAT",
+                "100G"
+              ],
+              "copy_token_recall": 0.4,
+              "corrupt_hits": []
+            },
+            "product_match": {
+              "available": true,
+              "similarity": 0.958,
+              "hsv_corr": 0.957,
+              "orb_good_matches": 695,
+              "orb_score": 1.0,
+              "ncc_corr": 0.882,
+              "product_token_recall": 0.875,
+              "roi": [
+                0.14,
+                0.24,
+                0.72,
+                0.4
+              ]
+            },
+            "defects": [
+              {
+                "id": "OCR-COPY-01",
+                "code": "TYPOGRAPHY_OCR_FAIL",
+                "severity": "P1",
+                "category": "ocr_chu",
+                "message": "Nội dung truyền thông khó đọc hoặc thiếu chữ (OCR khớp 2/5 từ khóa chính).",
+                "metric_value": "40% copy",
+                "target_value": "≥ 50%",
+                "box": [
+                  0.06,
+                  0.14,
+                  0.78,
+                  0.16
+                ],
+                "source": "WinRT OCR",
+                "recommended_action": "PROGRAMMATIC_DECOUPLE_COMPOSITE"
+              }
+            ],
+            "vlm_notes": [],
+            "metadata": {
+              "engine": "DreamGuard Pixel CV + WinRT OCR v2.0",
+              "metadata_shortcuts": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "argo_nutri",
+      "name": "Argo Nutri",
+      "display_name": "Argo Nutri · Nông Sản Sạch",
+      "campaign_title": "Nông Sản Sạch Nuôi Dưỡng Sức Khỏe",
+      "format": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "layout_template": "landscape_preserve_center",
+      "is_escalation_demo": false,
+      "final_status": "PASS",
+      "case_note": "Giữ nguyên 100% ảnh gốc & logo Argo Nutri ở trung tâm; hệ thống tự cân bằng màu, phủ nền mờ (scrim) đạt WCAG ≥ 7.0:1 và đưa chữ vào vùng an toàn (0 credit sinh ảnh).",
+      "reference_image_url": "./cases/argo_nutri_ref.jpg",
+      "palette": {
+        "primary": "#1F5E3B",
+        "secondary": "#102418",
+        "accent": "#FAF3E0",
+        "neutral": "#8C1D18",
+        "cta_text": "#FAF3E0",
+        "official_tokens": [
+          "#1F5E3B",
+          "#102418",
+          "#FAF3E0",
+          "#8C1D18",
+          "#4A2511",
+          "#2E7D32"
+        ]
+      },
+      "copy": {
+        "kicker": "ARGO NUTRI · NÔNG SẢN SẠCH",
+        "headline": "Nông Sản Sạch Nuôi Dưỡng Sức Khỏe",
+        "subhead": "Cà phê rang mộc · Hạt điều tuyển chọn · Không chất bảo quản",
+        "cta": "Khám phá sản phẩm",
+        "badge": "ARGO NUTRI"
+      },
+      "safe_zone": {
+        "top": 0.05,
+        "bottom": 0.05,
+        "left": 0.05,
+        "right": 0.05,
+        "platform_label": "Banner ngang 16:9 (lề cắt 5%)",
+        "danger_rects": [
+          {
+            "label": "Thanh tiêu đề phía trên",
+            "box": [
+              0.0,
+              0.0,
+              1.0,
+              0.05
+            ]
+          },
+          {
+            "label": "Thanh chú thích / âm thanh phía dưới",
+            "box": [
+              0.0,
+              0.95,
+              1.0,
+              0.05
+            ]
+          },
+          {
+            "label": "Lề cắt trái",
+            "box": [
+              0.0,
+              0.05,
+              0.05,
+              0.8999999999999999
+            ]
+          },
+          {
+            "label": "Cột nút tương tác / lề phải",
+            "box": [
+              0.95,
+              0.05,
+              0.05,
+              0.8999999999999999
+            ]
+          }
+        ]
+      },
+      "score_gain": 22.8,
+      "best_iteration": 2,
+      "regressions_blocked": 1,
+      "total_extra_credits": 0.0,
+      "iterations": [
+        {
+          "iteration": 0,
+          "label": "Vòng 0 · Bản nháp đầu vào",
+          "subtitle": "Kiểm định pixel & OCR trực tiếp (FAIL · 70.8 điểm)",
+          "model_used": "Bản nháp hậu kỳ (lỗi màu + chữ)",
+          "image_url": "./cases/argo_nutri_iter0.jpg",
+          "credits_cumulative": 0.0,
+          "action_taken": "Chỉ kiểm định, chưa sửa đổi.",
+          "operators_executed": [],
+          "guard": {
+            "accepted": true,
+            "event": "INITIAL_BASELINE",
+            "label_vi": "Mốc ban đầu",
+            "best_iteration": 0
+          },
+          "route_decision": {
+            "selected_operators": [
+              "COLOR_GRADE_AND_TOKEN_LOCK",
+              "SAFE_ZONE_REFRAME",
+              "ADAPTIVE_SCRIM_INJECTION"
+            ],
+            "primary_operator": "COLOR_GRADE_AND_TOKEN_LOCK",
+            "defect_codes": [
+              "CONTRAST_FAIL",
+              "SAFE_ZONE_VIOLATION",
+              "BRAND_COLOR_DRIFT"
+            ],
+            "rationale": [
+              "Bảng màu lệch chuẩn thương hiệu → cân bằng lại CIELAB về gần màu gốc (0 credit sinh ảnh).",
+              "Nội dung lấn vùng cấm giao diện nền tảng → bố trí lại vào vùng an toàn chuẩn (0 credit).",
+              "Độ tương phản chữ/nền dưới WCAG AA (4.5:1) → phủ lớp chuyển sắc tối dần vòng lặp kín tới khi đạt ≥ 7.0:1 (0 credit)."
+            ],
+            "estimated_extra_credits": 0.0,
+            "escalate_human": false
+          },
+          "audit": {
+            "composite_score": 70.8,
+            "verdict": "FAIL",
+            "p0_count": 2,
+            "p1_count": 2,
+            "p2_count": 0,
+            "scores": {
+              "brand_color": 52.3,
+              "contrast": 17.6,
+              "safe_zone": 80.7,
+              "ocr_typography": 96.0,
+              "product_identity": 94.2,
+              "visual_quality": 98.0
+            },
+            "metrics": {
+              "avg_delta_e": 38.357,
+              "min_wcag_ratio": 1.02,
+              "danger_edge_ratio": 0.143,
+              "sharpness_laplacian": 4288.0,
+              "artifact_ratio": 0.0,
+              "product_similarity": 0.862,
+              "ocr_product_recall": 0.5,
+              "ocr_copy_recall": 0.6
+            },
+            "extracted_palette_hex": [
+              "#8A5915",
+              "#B8802B",
+              "#F6EE99",
+              "#EAA435",
+              "#E5C868"
+            ],
+            "extracted_palette_weights": [
+              0.205,
+              0.195,
+              0.18,
+              0.166,
+              0.139
+            ],
+            "zone_contrasts": [
+              {
+                "zone": "Tiêu đề phía trên",
+                "fg_hex": "#FAF3E0",
+                "bg_hex": "#FFF99E",
+                "ratio": 1.02,
+                "passes_aa": false,
+                "passes_aaa": false,
+                "box": [
+                  0.06,
+                  0.06,
+                  0.75,
+                  0.14
+                ]
+              },
+              {
+                "zone": "Dải mô tả & CTA phía dưới",
+                "fg_hex": "#FAF3E0",
+                "bg_hex": "#FFA136",
+                "ratio": 1.82,
+                "passes_aa": false,
+                "passes_aaa": false,
+                "box": [
+                  0.06,
+                  0.78,
+                  0.88,
+                  0.16
+                ]
+              }
+            ],
+            "ocr_report": {
+              "raw_text": "Argo a- he rab¯ Kham pha•san Pham r",
+              "normalized_text": "ARGO A- HE RAB KHAM PHA•SAN PHAM R",
+              "snippet": "Argo a- he rab¯ Kham pha•san Pham r",
+              "matched_product_tokens": [
+                "ARGO"
+              ],
+              "expected_product_tokens": [
+                "ARGO",
+                "NUTRI"
+              ],
+              "product_token_recall": 0.5,
+              "matched_copy_tokens": [
+                "KHAM",
+                "PHA",
+                "SAN"
+              ],
+              "expected_copy_tokens": [
+                "NONG",
+                "SAN",
+                "SACH",
+                "KHAM",
+                "PHA"
+              ],
+              "copy_token_recall": 0.6,
+              "corrupt_hits": []
+            },
+            "product_match": {
+              "available": true,
+              "similarity": 0.862,
+              "hsv_corr": 0.094,
+              "orb_good_matches": 620,
+              "orb_score": 1.0,
+              "ncc_corr": 0.995,
+              "product_token_recall": 0.5,
+              "roi": [
+                0.24,
+                0.22,
+                0.52,
+                0.34
+              ]
+            },
+            "defects": [
+              {
+                "id": "WCAG-1",
+                "code": "CONTRAST_FAIL",
+                "severity": "P0",
+                "category": "tuong_phan",
+                "message": "Vùng 'Tiêu đề phía trên' chỉ đạt tương phản 1.02:1 (#FAF3E0 trên nền #FFF99E), dưới chuẩn dễ đọc WCAG AA (4.5:1).",
+                "metric_value": "1.02:1",
+                "target_value": "≥ 4.5:1 (AA)",
+                "box": [
+                  0.06,
+                  0.06,
+                  0.75,
+                  0.14
+                ],
+                "source": "CV (WCAG 2.1)",
+                "recommended_action": "ADAPTIVE_SCRIM_INJECTION"
+              },
+              {
+                "id": "WCAG-2",
+                "code": "CONTRAST_FAIL",
+                "severity": "P0",
+                "category": "tuong_phan",
+                "message": "Vùng 'Dải mô tả & CTA phía dưới' chỉ đạt tương phản 1.82:1 (#FAF3E0 trên nền #FFA136), dưới chuẩn dễ đọc WCAG AA (4.5:1).",
+                "metric_value": "1.82:1",
+                "target_value": "≥ 4.5:1 (AA)",
+                "box": [
+                  0.06,
+                  0.78,
+                  0.88,
+                  0.16
+                ],
+                "source": "CV (WCAG 2.1)",
+                "recommended_action": "ADAPTIVE_SCRIM_INJECTION"
+              },
+              {
+                "id": "SAFE-EDGE-4",
+                "code": "SAFE_ZONE_VIOLATION",
+                "severity": "P1",
+                "category": "vung_an_toan",
+                "message": "Mật độ nét gắt (14.3%) trong vùng cấm 'Cột nút tương tác / lề phải' vượt ngưỡng 14.0% — có nguy cơ bị giao diện nền tảng che chữ.",
+                "metric_value": "14.3% nét",
+                "target_value": "< 14.0%",
+                "box": [
+                  0.95,
+                  0.05,
+                  0.05,
+                  0.9
+                ],
+                "source": "CV (Canny Edge)",
+                "recommended_action": "SAFE_ZONE_REFRAME"
+              },
+              {
+                "id": "COLOR-01",
+                "code": "BRAND_COLOR_DRIFT",
+                "severity": "P1",
+                "category": "mau_sac",
+                "message": "Bảng màu tổng thể lệch ΔE=38.4 so với màu chuẩn Argo Nutri. Tránh ám vàng cam nặng làm xỉn màu lá xanh và logo nâu-đỏ Argo Nutri.",
+                "metric_value": "ΔE 38.4",
+                "target_value": "ΔE ≤ 28.0",
+                "box": [
+                  0.04,
+                  0.04,
+                  0.92,
+                  0.92
+                ],
+                "source": "CV (CIELAB)",
+                "recommended_action": "COLOR_GRADE_AND_TOKEN_LOCK"
+              }
+            ],
+            "vlm_notes": [],
+            "metadata": {
+              "engine": "DreamGuard Pixel CV + WinRT OCR v2.0",
+              "metadata_shortcuts": false
+            }
+          }
+        },
+        {
+          "iteration": 1,
+          "label": "Vòng 1 · Chặn tụt điểm",
+          "subtitle": "Cân bằng màu CIELAB theo bộ nhận diện",
+          "model_used": "Hậu kỳ CV cục bộ (0 credit)",
+          "image_url": "./cases/argo_nutri_iter1.jpg",
+          "credits_cumulative": 0.0,
+          "action_taken": "Cân bằng màu CIELAB theo bộ nhận diện",
+          "operators_executed": [
+            "COLOR_GRADE_AND_TOKEN_LOCK"
+          ],
+          "guard": {
+            "accepted": false,
+            "event": "REGRESSION_BLOCKED",
+            "label_vi": "Chặn tụt điểm & hoàn tác",
+            "detail": "Chặn tụt điểm (bản mới 56.9/P0=4 kém hơn bản 0: 70.8/P0=2) — hoàn tác về vòng 0.",
+            "best_iteration": 0
+          },
+          "route_decision": {
+            "selected_operators": [
+              "COLOR_GRADE_AND_TOKEN_LOCK",
+              "SAFE_ZONE_REFRAME",
+              "ADAPTIVE_SCRIM_INJECTION"
+            ],
+            "primary_operator": "COLOR_GRADE_AND_TOKEN_LOCK",
+            "defect_codes": [
+              "CONTRAST_FAIL",
+              "SAFE_ZONE_VIOLATION",
+              "BRAND_COLOR_DRIFT"
+            ],
+            "rationale": [
+              "Bảng màu lệch chuẩn thương hiệu → cân bằng lại CIELAB về gần màu gốc (0 credit sinh ảnh).",
+              "Nội dung lấn vùng cấm giao diện nền tảng → bố trí lại vào vùng an toàn chuẩn (0 credit).",
+              "Độ tương phản chữ/nền dưới WCAG AA (4.5:1) → phủ lớp chuyển sắc tối dần vòng lặp kín tới khi đạt ≥ 7.0:1 (0 credit)."
+            ],
+            "estimated_extra_credits": 0.0,
+            "escalate_human": false
+          },
+          "audit": {
+            "composite_score": 56.9,
+            "verdict": "FAIL",
+            "p0_count": 4,
+            "p1_count": 1,
+            "p2_count": 0,
+            "scores": {
+              "brand_color": 75.3,
+              "contrast": 20.8,
+              "safe_zone": 86.9,
+              "ocr_typography": 19.0,
+              "product_identity": 80.0,
+              "visual_quality": 98.0
+            },
+            "metrics": {
+              "avg_delta_e": 28.298,
+              "min_wcag_ratio": 1.2,
+              "danger_edge_ratio": 0.114,
+              "sharpness_laplacian": 3538.2,
+              "artifact_ratio": 0.0,
+              "product_similarity": 0.858,
+              "ocr_product_recall": 0.0,
+              "ocr_copy_recall": 0.0
+            },
+            "extracted_palette_hex": [
+              "#A7784D",
+              "#705B3A",
+              "#D0AC67",
+              "#E1E8AC",
+              "#3A3027"
+            ],
+            "extracted_palette_weights": [
+              0.216,
+              0.216,
+              0.192,
+              0.183,
+              0.123
+            ],
+            "zone_contrasts": [
+              {
+                "zone": "Tiêu đề phía trên",
+                "fg_hex": "#FAF3E0",
+                "bg_hex": "#D3E6B6",
+                "ratio": 1.2,
+                "passes_aa": false,
+                "passes_aaa": false,
+                "box": [
+                  0.06,
+                  0.06,
+                  0.75,
+                  0.14
+                ]
+              },
+              {
+                "zone": "Dải mô tả & CTA phía dưới",
+                "fg_hex": "#FAF3E0",
+                "bg_hex": "#CE9554",
+                "ratio": 2.36,
+                "passes_aa": false,
+                "passes_aaa": false,
+                "box": [
+                  0.06,
+                  0.78,
+                  0.88,
+                  0.16
+                ]
+              }
+            ],
+            "ocr_report": {
+              "raw_text": "",
+              "normalized_text": "",
+              "snippet": "",
+              "matched_product_tokens": [],
+              "expected_product_tokens": [
+                "ARGO",
+                "NUTRI"
+              ],
+              "product_token_recall": 0.0,
+              "matched_copy_tokens": [],
+              "expected_copy_tokens": [
+                "NONG",
+                "SAN",
+                "SACH",
+                "KHAM",
+                "PHA"
+              ],
+              "copy_token_recall": 0.0,
+              "corrupt_hits": []
+            },
+            "product_match": {
+              "available": true,
+              "similarity": 0.858,
+              "hsv_corr": 0.07,
+              "orb_good_matches": 598,
+              "orb_score": 1.0,
+              "ncc_corr": 0.992,
+              "product_token_recall": 0.0,
+              "roi": [
+                0.24,
+                0.22,
+                0.52,
+                0.34
+              ]
+            },
+            "defects": [
+              {
+                "id": "OCR-PROD-01",
+                "code": "PACKAGING_OCR_CORRUPT",
+                "severity": "P0",
+                "category": "ocr_chu",
+                "message": "OCR chỉ đọc được 0/2 từ khóa nhãn Argo Nutri (khớp: không có).",
+                "metric_value": "0% từ khóa",
+                "target_value": "≥ 45%",
+                "box": [
+                  0.24,
+                  0.22,
+                  0.52,
+                  0.34
+                ],
+                "source": "WinRT OCR",
+                "recommended_action": "ESCALATE_HUMAN_REVIEW"
+              },
+              {
+                "id": "OCR-COPY-01",
+                "code": "TYPOGRAPHY_OCR_FAIL",
+                "severity": "P0",
+                "category": "ocr_chu",
+                "message": "Nội dung truyền thông khó đọc hoặc thiếu chữ (OCR khớp 0/5 từ khóa chính).",
+                "metric_value": "0% copy",
+                "target_value": "≥ 50%",
+                "box": [
+                  0.06,
+                  0.06,
+                  0.88,
+                  0.2
+                ],
+                "source": "WinRT OCR",
+                "recommended_action": "PROGRAMMATIC_DECOUPLE_COMPOSITE"
+              },
+              {
+                "id": "WCAG-1",
+                "code": "CONTRAST_FAIL",
+                "severity": "P0",
+                "category": "tuong_phan",
+                "message": "Vùng 'Tiêu đề phía trên' chỉ đạt tương phản 1.20:1 (#FAF3E0 trên nền #D3E6B6), dưới chuẩn dễ đọc WCAG AA (4.5:1).",
+                "metric_value": "1.20:1",
+                "target_value": "≥ 4.5:1 (AA)",
+                "box": [
+                  0.06,
+                  0.06,
+                  0.75,
+                  0.14
+                ],
+                "source": "CV (WCAG 2.1)",
+                "recommended_action": "ADAPTIVE_SCRIM_INJECTION"
+              },
+              {
+                "id": "WCAG-2",
+                "code": "CONTRAST_FAIL",
+                "severity": "P0",
+                "category": "tuong_phan",
+                "message": "Vùng 'Dải mô tả & CTA phía dưới' chỉ đạt tương phản 2.36:1 (#FAF3E0 trên nền #CE9554), dưới chuẩn dễ đọc WCAG AA (4.5:1).",
+                "metric_value": "2.36:1",
+                "target_value": "≥ 4.5:1 (AA)",
+                "box": [
+                  0.06,
+                  0.78,
+                  0.88,
+                  0.16
+                ],
+                "source": "CV (WCAG 2.1)",
+                "recommended_action": "ADAPTIVE_SCRIM_INJECTION"
+              },
+              {
+                "id": "COLOR-01",
+                "code": "BRAND_COLOR_DRIFT",
+                "severity": "P1",
+                "category": "mau_sac",
+                "message": "Bảng màu tổng thể lệch ΔE=28.3 so với màu chuẩn Argo Nutri. Tránh ám vàng cam nặng làm xỉn màu lá xanh và logo nâu-đỏ Argo Nutri.",
+                "metric_value": "ΔE 28.3",
+                "target_value": "ΔE ≤ 28.0",
+                "box": [
+                  0.04,
+                  0.04,
+                  0.92,
+                  0.92
+                ],
+                "source": "CV (CIELAB)",
+                "recommended_action": "COLOR_GRADE_AND_TOKEN_LOCK"
+              }
+            ],
+            "vlm_notes": [],
+            "metadata": {
+              "engine": "DreamGuard Pixel CV + WinRT OCR v2.0",
+              "metadata_shortcuts": false
+            }
+          }
+        },
+        {
+          "iteration": 2,
+          "label": "Vòng 2 · Tự sửa theo định tuyến",
+          "subtitle": "Cân bằng màu CIELAB theo bộ nhận diện + Phủ lớp chuyển sắc scrim đạt chuẩn WCAG ≥ 7.0:1 + …",
+          "model_used": "Hậu kỳ CV cục bộ (0 credit)",
+          "image_url": "./cases/argo_nutri_iter2.jpg",
+          "credits_cumulative": 0.0,
+          "action_taken": "Cân bằng màu CIELAB theo bộ nhận diện + Phủ lớp chuyển sắc scrim đạt chuẩn WCAG ≥ 7.0:1 + Vẽ chữ tiếng Việt UTF-8 sắc nét tách khỏi ảnh nền",
+          "operators_executed": [
+            "COLOR_GRADE_AND_TOKEN_LOCK",
+            "ADAPTIVE_SCRIM_INJECTION",
+            "PROGRAMMATIC_DECOUPLE_COMPOSITE"
+          ],
+          "guard": {
+            "accepted": true,
+            "event": "ACCEPTED",
+            "label_vi": "Chấp nhận (+22.8 điểm)",
+            "best_iteration": 2
+          },
+          "route_decision": {
+            "selected_operators": [
+              "APPROVE_PASS"
+            ],
+            "primary_operator": "APPROVE_PASS",
+            "defect_codes": [],
+            "rationale": [
+              "Đạt toàn bộ kiểm định pixel, OCR và nhận diện sản phẩm — sẵn sàng lưu thư viện."
+            ],
+            "estimated_extra_credits": 0.0,
+            "escalate_human": false
+          },
+          "audit": {
+            "composite_score": 93.6,
+            "verdict": "PASS",
+            "p0_count": 0,
+            "p1_count": 0,
+            "p2_count": 0,
+            "scores": {
+              "brand_color": 86.5,
+              "contrast": 91.5,
+              "safe_zone": 98.0,
+              "ocr_typography": 96.0,
+              "product_identity": 92.8,
+              "visual_quality": 98.0
+            },
+            "metrics": {
+              "avg_delta_e": 22.193,
+              "min_wcag_ratio": 6.96,
+              "danger_edge_ratio": 0.074,
+              "sharpness_laplacian": 3436.1,
+              "artifact_ratio": 0.011,
+              "product_similarity": 0.829,
+              "ocr_product_recall": 1.0,
+              "ocr_copy_recall": 1.0
+            },
+            "extracted_palette_hex": [
+              "#293424",
+              "#525038",
+              "#D4AD61",
+              "#9A6643",
+              "#E6E6A0"
+            ],
+            "extracted_palette_weights": [
+              0.388,
+              0.194,
+              0.119,
+              0.105,
+              0.104
+            ],
+            "zone_contrasts": [
+              {
+                "zone": "Tiêu đề phía trên",
+                "fg_hex": "#FAF3E0",
+                "bg_hex": "#374A37",
+                "ratio": 8.63,
+                "passes_aa": true,
+                "passes_aaa": true,
+                "box": [
+                  0.06,
+                  0.06,
+                  0.84,
+                  0.135
+                ]
+              },
+              {
+                "zone": "Dải mô tả phía dưới",
+                "fg_hex": "#FAF3E0",
+                "bg_hex": "#44432A",
+                "ratio": 9.11,
+                "passes_aa": true,
+                "passes_aaa": true,
+                "box": [
+                  0.06,
+                  0.81,
+                  0.6,
+                  0.12
+                ]
+              },
+              {
+                "zone": "Nút CTA",
+                "fg_hex": "#FAF3E0",
+                "bg_hex": "#1F5E3B",
+                "ratio": 6.96,
+                "passes_aa": true,
+                "passes_aaa": false,
+                "box": [
+                  0.738,
+                  0.83,
+                  0.202,
+                  0.059
+                ]
+              }
+            ],
+            "ocr_report": {
+              "raw_text": "ARGO NUTRI NONG sÅN SACH Nöng Sån Sech Nuöi Dudng Sitc KhÖe Argo G phé rang rnöc • diöu tuyén chvn • Khöng chät båo quån Khåm phå sån phäm",
+              "normalized_text": "ARGO NUTRI NONG SAN SACH NONG SAN SECH NUOI DUDNG SITC KHOE ARGO G PHE RANG RNOC • DIOU TUYEN CHVN • KHONG CHAT BAO QUAN KHAM PHA SAN PHAM",
+              "snippet": "ARGO NUTRI NONG sÅN SACH Nöng Sån Sech Nuöi Dudng Sitc KhÖe Argo G phé rang rnöc • diöu tuyén chvn • Khöng chät båo quån Khåm phå sån phäm",
+              "matched_product_tokens": [
+                "ARGO",
+                "NUTRI"
+              ],
+              "expected_product_tokens": [
+                "ARGO",
+                "NUTRI"
+              ],
+              "product_token_recall": 1.0,
+              "matched_copy_tokens": [
+                "KHAM",
+                "NONG",
+                "PHA",
+                "SACH",
+                "SAN"
+              ],
+              "expected_copy_tokens": [
+                "NONG",
+                "SAN",
+                "SACH",
+                "KHAM",
+                "PHA"
+              ],
+              "copy_token_recall": 1.0,
+              "corrupt_hits": []
+            },
+            "product_match": {
+              "available": true,
+              "similarity": 0.829,
+              "hsv_corr": 0.064,
+              "orb_good_matches": 600,
+              "orb_score": 1.0,
+              "ncc_corr": 0.897,
+              "product_token_recall": 1.0,
+              "roi": [
+                0.24,
+                0.22,
+                0.52,
+                0.34
+              ]
+            },
+            "defects": [],
+            "vlm_notes": [],
+            "metadata": {
+              "engine": "DreamGuard Pixel CV + WinRT OCR v2.0",
+              "metadata_shortcuts": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rau_ma",
+      "name": "Argo Nutri · Rau Má",
+      "display_name": "Bột Rau Má Đậu Xanh",
+      "campaign_title": "Bột Rau Má Đậu Xanh Nguyên Chất",
+      "format": "1:1",
+      "width": 1080,
+      "height": 1080,
+      "layout_template": "square_editorial",
+      "is_escalation_demo": false,
+      "final_status": "PASS",
+      "case_note": "Lấy khung hình nét nhất từ video thật Bot Rau Ma Dau Xanh.mp4, sửa lỗi lóa tương phản, ám màu vàng và chữ cắt sát mép vuông 1:1 hoàn toàn bằng CV + hậu kỳ.",
+      "reference_image_url": "./cases/rau_ma_ref.jpg",
+      "palette": {
+        "primary": "#2E7D32",
+        "secondary": "#102A1C",
+        "accent": "#F8FAFC",
+        "neutral": "#D9A726",
+        "cta_text": "#FFFFFF",
+        "official_tokens": [
+          "#2E7D32",
+          "#102A1C",
+          "#F8FAFC",
+          "#D9A726",
+          "#1B5E20",
+          "#43A047"
+        ]
+      },
+      "copy": {
+        "kicker": "ARGO NUTRI · THỨC UỐNG THANH MÁT",
+        "headline": "Bột Rau Má Đậu Xanh Nguyên Chất",
+        "subhead": "Thanh nhiệt mỗi ngày · Giữ trọn vị tươi tự nhiên",
+        "cta": "Mua ngay hôm nay",
+        "badge": "RAU MÁ ĐẬU XANH"
+      },
+      "safe_zone": {
+        "top": 0.05,
+        "bottom": 0.05,
+        "left": 0.05,
+        "right": 0.05,
+        "platform_label": "Ảnh vuông 1:1 (lề cắt 5%)",
+        "danger_rects": [
+          {
+            "label": "Thanh tiêu đề phía trên",
+            "box": [
+              0.0,
+              0.0,
+              1.0,
+              0.05
+            ]
+          },
+          {
+            "label": "Thanh chú thích / âm thanh phía dưới",
+            "box": [
+              0.0,
+              0.95,
+              1.0,
+              0.05
+            ]
+          },
+          {
+            "label": "Lề cắt trái",
+            "box": [
+              0.0,
+              0.05,
+              0.05,
+              0.8999999999999999
+            ]
+          },
+          {
+            "label": "Cột nút tương tác / lề phải",
+            "box": [
+              0.95,
+              0.05,
+              0.05,
+              0.8999999999999999
+            ]
+          }
+        ]
+      },
+      "score_gain": 20.3,
+      "best_iteration": 2,
+      "regressions_blocked": 0,
+      "total_extra_credits": 0.0,
+      "iterations": [
+        {
+          "iteration": 0,
+          "label": "Vòng 0 · Bản nháp đầu vào",
+          "subtitle": "Kiểm định pixel & OCR trực tiếp (FAIL · 72.6 điểm)",
+          "model_used": "Khung hình thực tế bị lóa & ám vàng",
+          "image_url": "./cases/rau_ma_iter0.jpg",
+          "credits_cumulative": 0.0,
+          "action_taken": "Chỉ kiểm định, chưa sửa đổi.",
+          "operators_executed": [],
+          "guard": {
+            "accepted": true,
+            "event": "INITIAL_BASELINE",
+            "label_vi": "Mốc ban đầu",
+            "best_iteration": 0
+          },
+          "route_decision": {
+            "selected_operators": [
+              "COLOR_GRADE_AND_TOKEN_LOCK",
+              "ADAPTIVE_SCRIM_INJECTION"
+            ],
+            "primary_operator": "COLOR_GRADE_AND_TOKEN_LOCK",
+            "defect_codes": [
+              "CONTRAST_FAIL",
+              "BRAND_COLOR_DRIFT"
+            ],
+            "rationale": [
+              "Bảng màu lệch chuẩn thương hiệu → cân bằng lại CIELAB về gần màu gốc (0 credit sinh ảnh).",
+              "Độ tương phản chữ/nền dưới WCAG AA (4.5:1) → phủ lớp chuyển sắc tối dần vòng lặp kín tới khi đạt ≥ 7.0:1 (0 credit)."
+            ],
+            "estimated_extra_credits": 0.0,
+            "escalate_human": false
+          },
+          "audit": {
+            "composite_score": 72.6,
+            "verdict": "FAIL",
+            "p0_count": 2,
+            "p1_count": 1,
+            "p2_count": 0,
+            "scores": {
+              "brand_color": 55.1,
+              "contrast": 24.4,
+              "safe_zone": 90.9,
+              "ocr_typography": 96.0,
+              "product_identity": 94.3,
+              "visual_quality": 81.5
+            },
+            "metrics": {
+              "avg_delta_e": 37.135,
+              "min_wcag_ratio": 1.54,
+              "danger_edge_ratio": 0.048,
+              "sharpness_laplacian": 128.7,
+              "artifact_ratio": 0.029,
+              "product_similarity": 0.863,
+              "ocr_product_recall": 1.0,
+              "ocr_copy_recall": 0.667
+            },
+            "extracted_palette_hex": [
+              "#DAC08A",
+              "#B9A672",
+              "#CDB67E",
+              "#EAD395",
+              "#A1906B"
+            ],
+            "extracted_palette_weights": [
+              0.271,
+              0.22,
+              0.199,
+              0.166,
+              0.097
+            ],
+            "zone_contrasts": [
+              {
+                "zone": "Tiêu đề phía trên",
+                "fg_hex": "#F8FAFC",
+                "bg_hex": "#D9BD91",
+                "ratio": 1.72,
+                "passes_aa": false,
+                "passes_aaa": false,
+                "box": [
+                  0.06,
+                  0.06,
+                  0.88,
+                  0.18
+                ]
+              },
+              {
+                "zone": "Dải mô tả & CTA phía dưới",
+                "fg_hex": "#F8FAFC",
+                "bg_hex": "#E1CA8C",
+                "ratio": 1.54,
+                "passes_aa": false,
+                "passes_aaa": false,
+                "box": [
+                  0.06,
+                  0.74,
+                  0.88,
+                  0.2
+                ]
+              }
+            ],
+            "ocr_report": {
+              "raw_text": "Bot Rau Ma Dau nhiet moi ngay - MÄn@ay n",
+              "normalized_text": "BOT RAU MA DAU NHIET MOI NGAY - MAN@AY N",
+              "snippet": "Bot Rau Ma Dau nhiet moi ngay - MÄn@ay n",
+              "matched_product_tokens": [],
+              "expected_product_tokens": [],
+              "product_token_recall": 1.0,
+              "matched_copy_tokens": [
+                "DAU",
+                "MA",
+                "NGAY",
+                "RAU"
+              ],
+              "expected_copy_tokens": [
+                "RAU",
+                "MA",
+                "DAU",
+                "XANH",
+                "MUA",
+                "NGAY"
+              ],
+              "copy_token_recall": 0.667,
+              "corrupt_hits": []
+            },
+            "product_match": {
+              "available": true,
+              "similarity": 0.863,
+              "hsv_corr": 0.109,
+              "orb_good_matches": 504,
+              "orb_score": 1.0,
+              "ncc_corr": 0.99,
+              "product_token_recall": 1.0,
+              "roi": [
+                0.2,
+                0.22,
+                0.6,
+                0.56
+              ]
+            },
+            "defects": [
+              {
+                "id": "WCAG-1",
+                "code": "CONTRAST_FAIL",
+                "severity": "P0",
+                "category": "tuong_phan",
+                "message": "Vùng 'Tiêu đề phía trên' chỉ đạt tương phản 1.72:1 (#F8FAFC trên nền #D9BD91), dưới chuẩn dễ đọc WCAG AA (4.5:1).",
+                "metric_value": "1.72:1",
+                "target_value": "≥ 4.5:1 (AA)",
+                "box": [
+                  0.06,
+                  0.06,
+                  0.88,
+                  0.18
+                ],
+                "source": "CV (WCAG 2.1)",
+                "recommended_action": "ADAPTIVE_SCRIM_INJECTION"
+              },
+              {
+                "id": "WCAG-2",
+                "code": "CONTRAST_FAIL",
+                "severity": "P0",
+                "category": "tuong_phan",
+                "message": "Vùng 'Dải mô tả & CTA phía dưới' chỉ đạt tương phản 1.54:1 (#F8FAFC trên nền #E1CA8C), dưới chuẩn dễ đọc WCAG AA (4.5:1).",
+                "metric_value": "1.54:1",
+                "target_value": "≥ 4.5:1 (AA)",
+                "box": [
+                  0.06,
+                  0.74,
+                  0.88,
+                  0.2
+                ],
+                "source": "CV (WCAG 2.1)",
+                "recommended_action": "ADAPTIVE_SCRIM_INJECTION"
+              },
+              {
+                "id": "COLOR-01",
+                "code": "BRAND_COLOR_DRIFT",
+                "severity": "P1",
+                "category": "mau_sac",
+                "message": "Bảng màu tổng thể lệch ΔE=37.1 so với màu chuẩn Argo Nutri · Rau Má. Tránh lóa trắng và ám vàng làm mất sắc xanh tươi đặc trưng của rau má.",
+                "metric_value": "ΔE 37.1",
+                "target_value": "ΔE ≤ 28.0",
+                "box": [
+                  0.04,
+                  0.04,
+                  0.92,
+                  0.92
+                ],
+                "source": "CV (CIELAB)",
+                "recommended_action": "COLOR_GRADE_AND_TOKEN_LOCK"
+              }
+            ],
+            "vlm_notes": [],
+            "metadata": {
+              "engine": "DreamGuard Pixel CV + WinRT OCR v2.0",
+              "metadata_shortcuts": false
+            }
+          }
+        },
+        {
+          "iteration": 1,
+          "label": "Vòng 1 · Tự sửa theo định tuyến",
+          "subtitle": "Cân bằng màu CIELAB theo bộ nhận diện",
+          "model_used": "Hậu kỳ CV cục bộ (0 credit)",
+          "image_url": "./cases/rau_ma_iter1.jpg",
+          "credits_cumulative": 0.0,
+          "action_taken": "Cân bằng màu CIELAB theo bộ nhận diện",
+          "operators_executed": [
+            "COLOR_GRADE_AND_TOKEN_LOCK"
+          ],
+          "guard": {
+            "accepted": true,
+            "event": "ACCEPTED",
+            "label_vi": "Chấp nhận (+5.8 điểm)",
+            "best_iteration": 1
+          },
+          "route_decision": {
+            "selected_operators": [
+              "COLOR_GRADE_AND_TOKEN_LOCK",
+              "ADAPTIVE_SCRIM_INJECTION"
+            ],
+            "primary_operator": "COLOR_GRADE_AND_TOKEN_LOCK",
+            "defect_codes": [
+              "CONTRAST_FAIL",
+              "BRAND_COLOR_DRIFT"
+            ],
+            "rationale": [
+              "Bảng màu lệch chuẩn thương hiệu → cân bằng lại CIELAB về gần màu gốc (0 credit sinh ảnh).",
+              "Độ tương phản chữ/nền dưới WCAG AA (4.5:1) → phủ lớp chuyển sắc tối dần vòng lặp kín tới khi đạt ≥ 7.0:1 (0 credit)."
+            ],
+            "estimated_extra_credits": 0.0,
+            "escalate_human": false
+          },
+          "audit": {
+            "composite_score": 78.3,
+            "verdict": "FAIL",
+            "p0_count": 1,
+            "p1_count": 2,
+            "p2_count": 0,
+            "scores": {
+              "brand_color": 66.5,
+              "contrast": 37.8,
+              "safe_zone": 90.4,
+              "ocr_typography": 96.0,
+              "product_identity": 96.3,
+              "visual_quality": 91.5
+            },
+            "metrics": {
+              "avg_delta_e": 32.157,
+              "min_wcag_ratio": 2.36,
+              "danger_edge_ratio": 0.053,
+              "sharpness_laplacian": 555.8,
+              "artifact_ratio": 0.035,
+              "product_similarity": 0.912,
+              "ocr_product_recall": 1.0,
+              "ocr_copy_recall": 0.667
+            },
+            "extracted_palette_hex": [
+              "#8E8669",
+              "#B1A984",
+              "#535038",
+              "#716C4F",
+              "#D1CEAA"
+            ],
+            "extracted_palette_weights": [
+              0.281,
+              0.19,
+              0.176,
+              0.166,
+              0.118
+            ],
+            "zone_contrasts": [
+              {
+                "zone": "Tiêu đề phía trên",
+                "fg_hex": "#F8FAFC",
+                "bg_hex": "#8E8571",
+                "ratio": 3.49,
+                "passes_aa": false,
+                "passes_aaa": false,
+                "box": [
+                  0.06,
+                  0.06,
+                  0.88,
+                  0.18
+                ]
+              },
+              {
+                "zone": "Dải mô tả & CTA phía dưới",
+                "fg_hex": "#F8FAFC",
+                "bg_hex": "#A8A77F",
+                "ratio": 2.36,
+                "passes_aa": false,
+                "passes_aaa": false,
+                "box": [
+                  0.06,
+                  0.74,
+                  0.88,
+                  0.2
+                ]
+              }
+            ],
+            "ocr_report": {
+              "raw_text": "Bot Rau Ma Dau n Thanh nhiet moi ngay - bom•nay",
+              "normalized_text": "BOT RAU MA DAU N THANH NHIET MOI NGAY - BOM•NAY",
+              "snippet": "Bot Rau Ma Dau n Thanh nhiet moi ngay - bom•nay",
+              "matched_product_tokens": [],
+              "expected_product_tokens": [],
+              "product_token_recall": 1.0,
+              "matched_copy_tokens": [
+                "DAU",
+                "MA",
+                "NGAY",
+                "RAU"
+              ],
+              "expected_copy_tokens": [
+                "RAU",
+                "MA",
+                "DAU",
+                "XANH",
+                "MUA",
+                "NGAY"
+              ],
+              "copy_token_recall": 0.667,
+              "corrupt_hits": []
+            },
+            "product_match": {
+              "available": true,
+              "similarity": 0.912,
+              "hsv_corr": 0.427,
+              "orb_good_matches": 532,
+              "orb_score": 1.0,
+              "ncc_corr": 0.994,
+              "product_token_recall": 1.0,
+              "roi": [
+                0.2,
+                0.22,
+                0.6,
+                0.56
+              ]
+            },
+            "defects": [
+              {
+                "id": "WCAG-2",
+                "code": "CONTRAST_FAIL",
+                "severity": "P0",
+                "category": "tuong_phan",
+                "message": "Vùng 'Dải mô tả & CTA phía dưới' chỉ đạt tương phản 2.36:1 (#F8FAFC trên nền #A8A77F), dưới chuẩn dễ đọc WCAG AA (4.5:1).",
+                "metric_value": "2.36:1",
+                "target_value": "≥ 4.5:1 (AA)",
+                "box": [
+                  0.06,
+                  0.74,
+                  0.88,
+                  0.2
+                ],
+                "source": "CV (WCAG 2.1)",
+                "recommended_action": "ADAPTIVE_SCRIM_INJECTION"
+              },
+              {
+                "id": "WCAG-1",
+                "code": "CONTRAST_FAIL",
+                "severity": "P1",
+                "category": "tuong_phan",
+                "message": "Vùng 'Tiêu đề phía trên' chỉ đạt tương phản 3.49:1 (#F8FAFC trên nền #8E8571), dưới chuẩn dễ đọc WCAG AA (4.5:1).",
+                "metric_value": "3.49:1",
+                "target_value": "≥ 4.5:1 (AA)",
+                "box": [
+                  0.06,
+                  0.06,
+                  0.88,
+                  0.18
+                ],
+                "source": "CV (WCAG 2.1)",
+                "recommended_action": "ADAPTIVE_SCRIM_INJECTION"
+              },
+              {
+                "id": "COLOR-01",
+                "code": "BRAND_COLOR_DRIFT",
+                "severity": "P1",
+                "category": "mau_sac",
+                "message": "Bảng màu tổng thể lệch ΔE=32.2 so với màu chuẩn Argo Nutri · Rau Má. Tránh lóa trắng và ám vàng làm mất sắc xanh tươi đặc trưng của rau má.",
+                "metric_value": "ΔE 32.2",
+                "target_value": "ΔE ≤ 28.0",
+                "box": [
+                  0.04,
+                  0.04,
+                  0.92,
+                  0.92
+                ],
+                "source": "CV (CIELAB)",
+                "recommended_action": "COLOR_GRADE_AND_TOKEN_LOCK"
+              }
+            ],
+            "vlm_notes": [],
+            "metadata": {
+              "engine": "DreamGuard Pixel CV + WinRT OCR v2.0",
+              "metadata_shortcuts": false
+            }
+          }
+        },
+        {
+          "iteration": 2,
+          "label": "Vòng 2 · Tự sửa theo định tuyến",
+          "subtitle": "Cân bằng màu CIELAB theo bộ nhận diện + Phủ lớp chuyển sắc scrim đạt chuẩn WCAG ≥ 7.0:1 + …",
+          "model_used": "Hậu kỳ CV cục bộ (0 credit)",
+          "image_url": "./cases/rau_ma_iter2.jpg",
+          "credits_cumulative": 0.0,
+          "action_taken": "Cân bằng màu CIELAB theo bộ nhận diện + Phủ lớp chuyển sắc scrim đạt chuẩn WCAG ≥ 7.0:1 + Vẽ chữ tiếng Việt UTF-8 sắc nét tách khỏi ảnh nền",
+          "operators_executed": [
+            "COLOR_GRADE_AND_TOKEN_LOCK",
+            "ADAPTIVE_SCRIM_INJECTION",
+            "PROGRAMMATIC_DECOUPLE_COMPOSITE"
+          ],
+          "guard": {
+            "accepted": true,
+            "event": "ACCEPTED",
+            "label_vi": "Chấp nhận (+14.6 điểm)",
+            "best_iteration": 2
+          },
+          "route_decision": {
+            "selected_operators": [
+              "APPROVE_PASS"
+            ],
+            "primary_operator": "APPROVE_PASS",
+            "defect_codes": [],
+            "rationale": [
+              "Đạt toàn bộ kiểm định pixel, OCR và nhận diện sản phẩm — sẵn sàng lưu thư viện."
+            ],
+            "estimated_extra_credits": 0.0,
+            "escalate_human": false
+          },
+          "audit": {
+            "composite_score": 92.9,
+            "verdict": "PASS",
+            "p0_count": 0,
+            "p1_count": 0,
+            "p2_count": 0,
+            "scores": {
+              "brand_color": 94.1,
+              "contrast": 82.6,
+              "safe_zone": 98.0,
+              "ocr_typography": 96.0,
+              "product_identity": 94.5,
+              "visual_quality": 94.4
+            },
+            "metrics": {
+              "avg_delta_e": 17.651,
+              "min_wcag_ratio": 5.13,
+              "danger_edge_ratio": 0.022,
+              "sharpness_laplacian": 1277.1,
+              "artifact_ratio": 0.082,
+              "product_similarity": 0.869,
+              "ocr_product_recall": 1.0,
+              "ocr_copy_recall": 0.833
+            },
+            "extracted_palette_hex": [
+              "#1D2E22",
+              "#384938",
+              "#5D6552",
+              "#878973",
+              "#B1B199"
+            ],
+            "extracted_palette_weights": [
+              0.312,
+              0.295,
+              0.133,
+              0.112,
+              0.102
+            ],
+            "zone_contrasts": [
+              {
+                "zone": "Tiêu đề phía trên",
+                "fg_hex": "#F8FAFC",
+                "bg_hex": "#344539",
+                "ratio": 9.76,
+                "passes_aa": true,
+                "passes_aaa": true,
+                "box": [
+                  0.065,
+                  0.065,
+                  0.87,
+                  0.098
+                ]
+              },
+              {
+                "zone": "Dải mô tả phía dưới",
+                "fg_hex": "#F8FAFC",
+                "bg_hex": "#3D4F3D",
+                "ratio": 8.42,
+                "passes_aa": true,
+                "passes_aaa": true,
+                "box": [
+                  0.065,
+                  0.76,
+                  0.87,
+                  0.07
+                ]
+              },
+              {
+                "zone": "Nút CTA",
+                "fg_hex": "#FFFFFF",
+                "bg_hex": "#2E7D32",
+                "ratio": 5.13,
+                "passes_aa": true,
+                "passes_aaa": false,
+                "box": [
+                  0.065,
+                  0.834,
+                  0.324,
+                  0.049
+                ]
+              }
+            ],
+            "ocr_report": {
+              "raw_text": "ARGO NUTRI • THIjc UöNG THANH MÅT Bét Rau Må Diu Xanh Nguyén Chät Thanh nhiöt möi ngåy • Giü trpn vi turdi tv nhién Mua ngay höm nay *",
+              "normalized_text": "ARGO NUTRI • THIJC UONG THANH MAT BET RAU MA DIU XANH NGUYEN CHAT THANH NHIOT MOI NGAY • GIU TRPN VI TURDI TV NHIEN MUA NGAY HOM NAY *",
+              "snippet": "ARGO NUTRI • THIjc UöNG THANH MÅT Bét Rau Må Diu Xanh Nguyén Chät Thanh nhiöt möi ngåy • Giü trpn vi turdi tv nhién Mua ngay höm nay *",
+              "matched_product_tokens": [],
+              "expected_product_tokens": [],
+              "product_token_recall": 1.0,
+              "matched_copy_tokens": [
+                "MA",
+                "MUA",
+                "NGAY",
+                "RAU",
+                "XANH"
+              ],
+              "expected_copy_tokens": [
+                "RAU",
+                "MA",
+                "DAU",
+                "XANH",
+                "MUA",
+                "NGAY"
+              ],
+              "copy_token_recall": 0.833,
+              "corrupt_hits": []
+            },
+            "product_match": {
+              "available": true,
+              "similarity": 0.869,
+              "hsv_corr": 0.331,
+              "orb_good_matches": 359,
+              "orb_score": 1.0,
+              "ncc_corr": 0.897,
+              "product_token_recall": 1.0,
+              "roi": [
+                0.2,
+                0.22,
+                0.6,
+                0.56
+              ]
+            },
+            "defects": [],
+            "vlm_notes": [],
+            "metadata": {
+              "engine": "DreamGuard Pixel CV + WinRT OCR v2.0",
+              "metadata_shortcuts": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "greensm_mismatch",
+      "name": "Xanh SM (Ca đẩy duyệt)",
+      "display_name": "Xanh SM · Kiểm tra sai sản phẩm",
+      "campaign_title": "Mở Lối Tương Lai Xanh",
+      "format": "1:1",
+      "width": 1080,
+      "height": 1080,
+      "layout_template": "square_editorial",
+      "is_escalation_demo": true,
+      "final_status": "ESCALATE",
+      "case_note": "Ca kiểm chứng tính trung thực: ảnh AI vẽ nhầm sang xe sedan khác không có mào taxi và mất chữ 'XANH SM' trên thân xe. Không có ảnh xe chuẩn để tự ghép → hệ thống báo lỗi P0 và đẩy người duyệt, KHÔNG chấm ĐẠT giả.",
+      "reference_image_url": "./cases/greensm_mismatch_ref.jpg",
+      "palette": {
+        "primary": "#00BFA5",
+        "secondary": "#0A2540",
+        "accent": "#FFFFFF",
+        "neutral": "#064E46",
+        "cta_text": "#062229",
+        "official_tokens": [
+          "#00BFA5",
+          "#0A2540",
+          "#FFFFFF",
+          "#064E46",
+          "#009E8A",
+          "#0D3B49"
+        ]
+      },
+      "copy": {
+        "kicker": "XANH SM · DI CHUYỂN THUẦN ĐIỆN",
+        "headline": "Mở Lối Tương Lai Xanh",
+        "subhead": "Êm ái không khí thải · Đặt xe 5 sao toàn quốc",
+        "cta": "Đặt xe ngay",
+        "badge": "XANH SM"
+      },
+      "safe_zone": {
+        "top": 0.05,
+        "bottom": 0.05,
+        "left": 0.05,
+        "right": 0.05,
+        "platform_label": "Ảnh vuông 1:1 (lề cắt 5%)",
+        "danger_rects": [
+          {
+            "label": "Thanh tiêu đề phía trên",
+            "box": [
+              0.0,
+              0.0,
+              1.0,
+              0.05
+            ]
+          },
+          {
+            "label": "Thanh chú thích / âm thanh phía dưới",
+            "box": [
+              0.0,
+              0.95,
+              1.0,
+              0.05
+            ]
+          },
+          {
+            "label": "Lề cắt trái",
+            "box": [
+              0.0,
+              0.05,
+              0.05,
+              0.8999999999999999
+            ]
+          },
+          {
+            "label": "Cột nút tương tác / lề phải",
+            "box": [
+              0.95,
+              0.05,
+              0.05,
+              0.8999999999999999
+            ]
+          }
+        ]
+      },
+      "score_gain": 0.0,
+      "best_iteration": 0,
+      "regressions_blocked": 0,
+      "total_extra_credits": 0.0,
+      "iterations": [
+        {
+          "iteration": 0,
+          "label": "Vòng 0 · Bản nháp đầu vào",
+          "subtitle": "Kiểm định pixel & OCR trực tiếp (FAIL · 64.7 điểm)",
+          "model_used": "Ảnh AI sinh sai mẫu xe",
+          "image_url": "./cases/greensm_mismatch_iter0.jpg",
+          "credits_cumulative": 0.0,
+          "action_taken": "Chỉ kiểm định, chưa sửa đổi.",
+          "operators_executed": [],
+          "guard": {
+            "accepted": true,
+            "event": "INITIAL_BASELINE",
+            "label_vi": "Mốc ban đầu",
+            "best_iteration": 0
+          },
+          "route_decision": {
+            "selected_operators": [
+              "ESCALATE_HUMAN_REVIEW"
+            ],
+            "primary_operator": "ESCALATE_HUMAN_REVIEW",
+            "defect_codes": [
+              "PRODUCT_IDENTITY_DRIFT",
+              "PACKAGING_OCR_CORRUPT",
+              "TYPOGRAPHY_OCR_FAIL"
+            ],
+            "rationale": [
+              "Sản phẩm / chủ thể lệch so với ảnh gốc Xanh SM (Ca đẩy duyệt) (độ khớp 6%, ORB khớp 5 điểm, OCR nhãn khớp 0%).",
+              "OCR chỉ đọc được 0/2 từ khóa nhãn Xanh SM (Ca đẩy duyệt) (khớp: không có).",
+              "Nội dung truyền thông khó đọc hoặc thiếu chữ (OCR khớp 0/5 từ khóa chính)."
+            ],
+            "estimated_extra_credits": 0.0,
+            "escalate_human": true
+          },
+          "audit": {
+            "composite_score": 64.7,
+            "verdict": "ESCALATE",
+            "p0_count": 3,
+            "p1_count": 0,
+            "p2_count": 0,
+            "scores": {
+              "brand_color": 96.0,
+              "contrast": 96.3,
+              "safe_zone": 89.7,
+              "ocr_typography": 19.0,
+              "product_identity": 15.0,
+              "visual_quality": 91.0
+            },
+            "metrics": {
+              "avg_delta_e": 11.865,
+              "min_wcag_ratio": 10.72,
+              "danger_edge_ratio": 0.061,
+              "sharpness_laplacian": 437.5,
+              "artifact_ratio": 0.0,
+              "product_similarity": 0.061,
+              "ocr_product_recall": 0.0,
+              "ocr_copy_recall": 0.0
+            },
+            "extracted_palette_hex": [
+              "#223641",
+              "#11202A",
+              "#325060",
+              "#626769",
+              "#238396"
+            ],
+            "extracted_palette_weights": [
+              0.321,
+              0.303,
+              0.222,
+              0.083,
+              0.043
+            ],
+            "zone_contrasts": [
+              {
+                "zone": "Tiêu đề phía trên",
+                "fg_hex": "#FFFFFF",
+                "bg_hex": "#103347",
+                "ratio": 13.24,
+                "passes_aa": true,
+                "passes_aaa": true,
+                "box": [
+                  0.06,
+                  0.06,
+                  0.88,
+                  0.18
+                ]
+              },
+              {
+                "zone": "Dải mô tả & CTA phía dưới",
+                "fg_hex": "#FFFFFF",
+                "bg_hex": "#353F49",
+                "ratio": 10.72,
+                "passes_aa": true,
+                "passes_aaa": true,
+                "box": [
+                  0.06,
+                  0.74,
+                  0.88,
+                  0.2
+                ]
+              }
+            ],
+            "ocr_report": {
+              "raw_text": "",
+              "normalized_text": "",
+              "snippet": "",
+              "matched_product_tokens": [],
+              "expected_product_tokens": [
+                "XANH",
+                "SM"
+              ],
+              "product_token_recall": 0.0,
+              "matched_copy_tokens": [],
+              "expected_copy_tokens": [
+                "XANH",
+                "TUONG",
+                "LAI",
+                "DAT",
+                "XE"
+              ],
+              "copy_token_recall": 0.0,
+              "corrupt_hits": []
+            },
+            "product_match": {
+              "available": true,
+              "similarity": 0.061,
+              "hsv_corr": 0.0,
+              "orb_good_matches": 5,
+              "orb_score": 0.111,
+              "ncc_corr": 0.0,
+              "product_token_recall": 0.0,
+              "roi": [
+                0.08,
+                0.3,
+                0.84,
+                0.5
+              ]
+            },
+            "defects": [
+              {
+                "id": "PROD-01",
+                "code": "PRODUCT_IDENTITY_DRIFT",
+                "severity": "P0",
+                "category": "nhan_dien_san_pham",
+                "message": "Sản phẩm / chủ thể lệch so với ảnh gốc Xanh SM (Ca đẩy duyệt) (độ khớp 6%, ORB khớp 5 điểm, OCR nhãn khớp 0%).",
+                "metric_value": "6% khớp",
+                "target_value": "≥ 46% & đủ nhãn",
+                "box": [
+                  0.08,
+                  0.3,
+                  0.84,
+                  0.5
+                ],
+                "source": "CV (ORB+NCC+OCR)",
+                "recommended_action": "ESCALATE_HUMAN_REVIEW"
+              },
+              {
+                "id": "OCR-PROD-01",
+                "code": "PACKAGING_OCR_CORRUPT",
+                "severity": "P0",
+                "category": "ocr_chu",
+                "message": "OCR chỉ đọc được 0/2 từ khóa nhãn Xanh SM (Ca đẩy duyệt) (khớp: không có).",
+                "metric_value": "0% từ khóa",
+                "target_value": "≥ 45%",
+                "box": [
+                  0.08,
+                  0.3,
+                  0.84,
+                  0.5
+                ],
+                "source": "WinRT OCR",
+                "recommended_action": "ESCALATE_HUMAN_REVIEW"
+              },
+              {
+                "id": "OCR-COPY-01",
+                "code": "TYPOGRAPHY_OCR_FAIL",
+                "severity": "P0",
+                "category": "ocr_chu",
+                "message": "Nội dung truyền thông khó đọc hoặc thiếu chữ (OCR khớp 0/5 từ khóa chính).",
+                "metric_value": "0% copy",
+                "target_value": "≥ 50%",
+                "box": [
+                  0.06,
+                  0.06,
+                  0.88,
+                  0.2
+                ],
+                "source": "WinRT OCR",
+                "recommended_action": "PROGRAMMATIC_DECOUPLE_COMPOSITE"
+              }
+            ],
+            "vlm_notes": [],
+            "metadata": {
+              "engine": "DreamGuard Pixel CV + WinRT OCR v2.0",
+              "metadata_shortcuts": false
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "benchmark": {
+    "total_assets": 24,
+    "defect_profiles": 8,
+    "brands_tested": 3,
+    "detector_hits": "37/42",
+    "defect_detection_rate_pct": 88.1,
+    "methodology_note": "Cả 3 chiến lược chạy thật trên cùng 24 ảnh đã bị làm hỏng (3 thương hiệu × 8 kịch bản lỗi). Không tráo lại ảnh gốc sạch, không nhân hệ số giả. Các ca mờ nặng vượt ngưỡng hậu kỳ (Laplacian < 35) được ghi nhận đúng là 'Đẩy người duyệt'.",
+    "strategies": [
+      {
+        "id": "naive_retry",
+        "label": "Thử lại ngẫu nhiên (không kiểm định)",
+        "short_label": "Thử lại ngẫu nhiên",
+        "total_assets": 24,
+        "final_pass_rate_pct": 0.0,
+        "escalated_rate_pct": 0.0,
+        "safe_handling_rate_pct": 0.0,
+        "avg_score_before": 62.2,
+        "avg_score_after": 53.2,
+        "avg_score_gain": -9.0,
+        "mean_iterations": 3.0,
+        "defect_detection_rate_pct": null,
+        "regression_rate_pct": 70.8,
+        "avg_credits_per_asset": 3.0
+      },
+      {
+        "id": "blind_template",
+        "label": "Sửa mẫu cố định 1 chiều",
+        "short_label": "Mẫu cố định 1 chiều",
+        "total_assets": 24,
+        "final_pass_rate_pct": 0.0,
+        "escalated_rate_pct": 0.0,
+        "safe_handling_rate_pct": 0.0,
+        "avg_score_before": 62.2,
+        "avg_score_after": 71.2,
+        "avg_score_gain": 9.0,
+        "mean_iterations": 1.0,
+        "defect_detection_rate_pct": null,
+        "regression_rate_pct": 16.7,
+        "avg_credits_per_asset": 0.0
+      },
+      {
+        "id": "dreamguard_closed_loop",
+        "label": "DreamGuard (CV + OCR + Router + Chống tụt điểm)",
+        "short_label": "DreamGuard khép kín",
+        "total_assets": 24,
+        "final_pass_rate_pct": 50.0,
+        "escalated_rate_pct": 50.0,
+        "safe_handling_rate_pct": 100.0,
+        "avg_score_before": 62.2,
+        "avg_score_after": 75.7,
+        "avg_score_gain": 13.5,
+        "mean_iterations": 1.0,
+        "defect_detection_rate_pct": 88.1,
+        "regression_rate_pct": 0.0,
+        "avg_credits_per_asset": 0.0
+      }
+    ],
+    "per_category": [
+      {
+        "id": "low_contrast",
+        "label": "Nền lóa sáng (thiếu tương phản)",
+        "before": 67.4,
+        "naive_retry": 54.6,
+        "blind_template": 71.8,
+        "dreamguard": 81.2,
+        "dreamguard_outcome": "2 đạt / 1 đẩy duyệt"
+      },
+      {
+        "id": "color_cast",
+        "label": "Ám màu cam lệch nhận diện",
+        "before": 65.7,
+        "naive_retry": 59.5,
+        "blind_template": 72.2,
+        "dreamguard": 87.7,
+        "dreamguard_outcome": "2 đạt / 1 đẩy duyệt"
+      },
+      {
+        "id": "safe_zone_clip",
+        "label": "Chữ đặt tràn vùng cấm nền tảng",
+        "before": 65.0,
+        "naive_retry": 66.0,
+        "blind_template": 77.2,
+        "dreamguard": 92.5,
+        "dreamguard_outcome": "Tự sửa đạt"
+      },
+      {
+        "id": "blur_artifact",
+        "label": "Ảnh bị mờ nặng (giới hạn hậu kỳ)",
+        "before": 55.5,
+        "naive_retry": 53.5,
+        "blind_template": 69.8,
+        "dreamguard": 55.5,
+        "dreamguard_outcome": "Đẩy người duyệt"
+      },
+      {
+        "id": "combined_contrast_color",
+        "label": "Lóa tương phản + Ám màu cam",
+        "before": 67.1,
+        "naive_retry": 34.3,
+        "blind_template": 71.7,
+        "dreamguard": 90.5,
+        "dreamguard_outcome": "Tự sửa đạt"
+      },
+      {
+        "id": "combined_safe_contrast",
+        "label": "Tràn vùng cấm + Thiếu tương phản",
+        "before": 62.8,
+        "naive_retry": 51.6,
+        "blind_template": 69.6,
+        "dreamguard": 84.5,
+        "dreamguard_outcome": "2 đạt / 1 đẩy duyệt"
+      },
+      {
+        "id": "garbled_text_overlay",
+        "label": "Chữ AI sai chính tả / vỡ ký tự",
+        "before": 65.5,
+        "naive_retry": 52.7,
+        "blind_template": 72.7,
+        "dreamguard": 65.5,
+        "dreamguard_outcome": "Đẩy người duyệt"
+      },
+      {
+        "id": "triple_defect_stress",
+        "label": "Đa lỗi nặng (Mờ + Ám màu + Lóa)",
+        "before": 48.5,
+        "naive_retry": 53.5,
+        "blind_template": 65.0,
+        "dreamguard": 48.5,
+        "dreamguard_outcome": "Đẩy người duyệt"
+      }
+    ]
+  }
+}

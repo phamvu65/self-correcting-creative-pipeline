@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #ffffff;
+    color: #18181b;
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+  }
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+}
+
+.panel-soft {
+  background: #f8fafc;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+}

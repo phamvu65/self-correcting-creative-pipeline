@@ -1,0 +1,95 @@
+{
+  "schema_version": "2.0",
+  "workflow_name": "DreamGuard — Quy trình tự phát hiện & sửa lỗi ấn phẩm AI",
+  "target_platform": "Vita Dream (dream.vita.day)",
+  "option": "A — Self-correcting creative pipeline",
+  "playbook_ref": "playbook-self-correcting-qa.md",
+  "max_iterations": 4,
+  "pass_thresholds": {
+    "min_composite_score": 82.0,
+    "max_p0_defects": 0,
+    "min_wcag_contrast": 4.5,
+    "target_wcag_contrast": 7.0,
+    "max_brand_delta_e": 28.0,
+    "min_product_similarity": 0.46,
+    "min_sharpness_p0": 35.0
+  },
+  "steps": [
+    {
+      "id": "step_ask_brief",
+      "type": "Ask",
+      "name": "Thu thập yêu cầu chiến dịch",
+      "outputs": ["brand_id", "format", "headline_vi", "subhead_vi", "cta_vi"]
+    },
+    {
+      "id": "step_media_brand",
+      "type": "Media",
+      "name": "Đính kèm bộ nhận diện & ảnh sản phẩm gốc",
+      "mentions": ["@Brand Guidelines", "@Locked Logo Asset", "@Product Hero Reference"]
+    },
+    {
+      "id": "step_image_draft",
+      "type": "Image",
+      "name": "Sinh ảnh nền sạch không chữ",
+      "note": "Dùng model nháp nhanh, chừa vùng trống đặt tiêu đề và CTA."
+    },
+    {
+      "id": "step_repeat_qa",
+      "type": "Repeat",
+      "name": "Vòng lặp kiểm định & tự sửa (tối đa 4 vòng)",
+      "max_iterations": 4,
+      "children": [
+        {
+          "id": "step_agent_critic",
+          "type": "Agent",
+          "name": "Kiểm định pixel thật (CV + WinRT OCR + So khớp sản phẩm)",
+          "script": "pipeline/detector.py",
+          "checks": [
+            "CIELAB CIE76 Delta-E",
+            "W3C WCAG 2.1 contrast",
+            "Platform safe-zone overlap & Canny edge density",
+            "Windows WinRT OCR (nhãn sản phẩm + copy truyền thông)",
+            "Product identity similarity (ORB + HSV + NCC)",
+            "Laplacian sharpness & JPEG blockiness"
+          ]
+        },
+        {
+          "id": "step_decide_route",
+          "type": "Decide",
+          "name": "Phân luồng kết quả",
+          "branches": {
+            "PASS": "step_save_gallery",
+            "ESCALATE_HUMAN_REVIEW": "step_request_review",
+            "REPAIRABLE": "step_repair_exec"
+          }
+        },
+        {
+          "id": "step_repair_exec",
+          "type": "Agent",
+          "name": "Thực thi đúng toán tử do Router chọn + Chống tụt điểm",
+          "script": "pipeline/loop_runner.py",
+          "operators": [
+            "LOCKED_PRODUCT_COMPOSITE",
+            "UNSHARP_RECOVERY",
+            "COLOR_GRADE_AND_TOKEN_LOCK",
+            "ADAPTIVE_SCRIM_INJECTION",
+            "SAFE_ZONE_REFRAME",
+            "PROGRAMMATIC_DECOUPLE_COMPOSITE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step_request_review",
+      "type": "Request review",
+      "name": "Đẩy người duyệt (kèm báo cáo lỗi JSON & ảnh)",
+      "trigger": "Khi sai sản phẩm không có ảnh gốc khóa, ảnh mờ nặng P0 hoặc hết 4 vòng chưa ĐẠT."
+    },
+    {
+      "id": "step_save_gallery",
+      "type": "Save to gallery",
+      "name": "Lưu ấn phẩm đạt chuẩn vào thư viện",
+      "trigger": "Chỉ kích hoạt khi P0 = 0 và điểm tổng ≥ 82.0."
+    }
+  ]
+}
