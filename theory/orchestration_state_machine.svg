@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 680" width="1440" height="680">
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", "Be Vietnam Pro", Arial, sans-serif; }
+      .title { font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 12px; fill: #475569; }
+      .node-title { font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .node-sub { font-size: 10.5px; fill: #475569; }
+      .edge-lbl { font-size: 10px; font-weight: 600; }
+      .term-title { font-size: 11px; font-weight: 700; }
+      .term-sub { font-size: 9.8px; fill: #64748B; }
+    </style>
+
+    <marker id="m-main" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="m-ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="m-stop" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="m-loop" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <rect width="1440" height="680" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="36" y="42" class="title">Sơ đồ quyết định &amp; 5 trạng thái dừng của vòng lặp tự sửa</text>
+  <text x="36" y="64" class="subtitle">Cơ chế đảm bảo vòng lặp luôn hội tụ, không làm xấu đi phiên bản tốt nhất (Pareto Rollback) và dừng an toàn khi gặp lỗi ngoài khả năng</text>
+  <line x1="36" y1="78" x2="1404" y2="78" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Khung nền vùng lặp chính -->
+  <rect x="444" y="108" width="960" height="410" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="462" y="132" font-size="11.5" font-weight="700" fill="#475569">VÒNG LẶP ĐIỀU PHỐI (tối đa N vòng · trần credit C · khóa chống lặp thao tác)</text>
+
+  <!-- Node 1: Đầu vào -->
+  <rect x="36" y="218" width="132" height="68" rx="8" fill="#FFF9F2" stroke="#D9B994" stroke-width="1.3"/>
+  <text x="102" y="247" text-anchor="middle" class="node-title">Đầu vào</text>
+  <text x="102" y="266" text-anchor="middle" class="node-sub">Brief + Tài sản khóa</text>
+
+  <!-- Node 2: Tiền kiểm Policy -->
+  <rect x="206" y="210" width="166" height="84" rx="8" fill="#FFF9F2" stroke="#D9B994" stroke-width="1.3"/>
+  <text x="289" y="240" text-anchor="middle" class="node-title">Tiền kiểm Policy</text>
+  <text x="289" y="259" text-anchor="middle" class="node-sub">Chuẩn hóa Unicode</text>
+  <text x="289" y="275" text-anchor="middle" class="node-sub">Quét từ cấm &amp; độ dài</text>
+
+  <line x1="168" y1="252" x2="202" y2="252" stroke="#334155" stroke-width="1.8" marker-end="url(#m-main)"/>
+
+  <!-- Terminal 1: STOP_POLICY -->
+  <rect x="206" y="556" width="166" height="72" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+  <text x="289" y="582" text-anchor="middle" class="term-title" fill="#991B1B">① STOP_POLICY</text>
+  <text x="289" y="600" text-anchor="middle" class="term-sub">Vi phạm nội dung cấm</text>
+  <text x="289" y="615" text-anchor="middle" class="term-sub">Không xuất ảnh → HITL</text>
+  <line x1="289" y1="294" x2="289" y2="552" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#m-stop)"/>
+  <rect x="242" y="394" width="94" height="22" rx="4" fill="#FFFFFF" stroke="#FECACA"/>
+  <text x="289" y="409" text-anchor="middle" class="edge-lbl" fill="#991B1B">Vi phạm luật</text>
+
+  <!-- Node 3: Sinh tách lớp v0 -->
+  <rect x="466" y="210" width="170" height="84" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.3"/>
+  <text x="551" y="240" text-anchor="middle" class="node-title">Sinh tách lớp v₀</text>
+  <text x="551" y="259" text-anchor="middle" class="node-sub">Nền sạch + SP thật</text>
+  <text x="551" y="275" text-anchor="middle" class="node-sub">+ Lớp chữ / CTA</text>
+
+  <line x1="372" y1="252" x2="462" y2="252" stroke="#047857" stroke-width="1.8" marker-end="url(#m-ok)"/>
+  <text x="412" y="243" text-anchor="middle" class="edge-lbl" fill="#047857">Hợp lệ</text>
+
+  <!-- Node 4: Kiểm định 3 tầng -->
+  <rect x="680" y="210" width="176" height="84" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.3"/>
+  <text x="768" y="240" text-anchor="middle" class="node-title">Kiểm định 3 tầng</text>
+  <text x="768" y="259" text-anchor="middle" class="node-sub">T1 CV · T2 OCR/Khớp SP</text>
+  <text x="768" y="275" text-anchor="middle" class="node-sub">T3 Vision / VLM Judge</text>
+
+  <line x1="636" y1="252" x2="676" y2="252" stroke="#334155" stroke-width="1.8" marker-end="url(#m-main)"/>
+
+  <!-- Terminal 2: APPROVE -->
+  <rect x="680" y="556" width="176" height="72" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="768" y="582" text-anchor="middle" class="term-title" fill="#065F46">② APPROVE (ĐẠT)</text>
+  <text x="768" y="600" text-anchor="middle" class="term-sub">P0 = 0 &amp; Vision Must đạt</text>
+  <text x="768" y="615" text-anchor="middle" class="term-sub">Lưu thư viện / xuất bản</text>
+  <path d="M 768 294 L 768 552" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#m-ok)"/>
+  <rect x="708" y="458" width="120" height="22" rx="4" fill="#FFFFFF" stroke="#A7F3D0"/>
+  <text x="768" y="473" text-anchor="middle" class="edge-lbl" fill="#065F46">Đạt toàn bộ cổng</text>
+
+  <!-- Node 5: Kiểm tra trần / bế tắc -->
+  <rect x="902" y="210" width="184" height="84" rx="8" fill="#F2F7FF" stroke="#3B82F6" stroke-width="1.3"/>
+  <text x="994" y="240" text-anchor="middle" class="node-title">Kiểm tra điều kiện dừng</text>
+  <text x="994" y="259" text-anchor="middle" class="node-sub">Vượt vòng N / credit C?</text>
+  <text x="994" y="275" text-anchor="middle" class="node-sub">Không tiến triển liên tiếp?</text>
+
+  <line x1="856" y1="252" x2="898" y2="252" stroke="#334155" stroke-width="1.8" marker-end="url(#m-main)"/>
+  <text x="877" y="242" text-anchor="middle" class="edge-lbl" fill="#B91C1C">Lỗi</text>
+
+  <!-- Terminal 3: STOP_CAP / DEADLOCK -->
+  <rect x="902" y="556" width="184" height="72" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
+  <text x="994" y="582" text-anchor="middle" class="term-title" fill="#92400E">③ STOP_CAP / DEADLOCK</text>
+  <text x="994" y="600" text-anchor="middle" class="term-sub">Chạm trần hoặc kẹt lặp</text>
+  <text x="994" y="615" text-anchor="middle" class="term-sub">Gửi v_best + log → HITL</text>
+  <line x1="994" y1="294" x2="994" y2="552" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#m-stop)"/>
+  <rect x="942" y="458" width="104" height="22" rx="4" fill="#FFFFFF" stroke="#FDE68A"/>
+  <text x="994" y="473" text-anchor="middle" class="edge-lbl" fill="#92400E">Vượt trần / kẹt</text>
+
+  <!-- Node 6: Strategy Router -->
+  <rect x="1136" y="210" width="234" height="84" rx="8" fill="#FFFDF0" stroke="#CA8A04" stroke-width="1.3"/>
+  <text x="1253" y="240" text-anchor="middle" class="node-title">Strategy Router</text>
+  <text x="1253" y="259" text-anchor="middle" class="node-sub">Chọn bậc sửa nhỏ nhất chưa thử:</text>
+  <text x="1253" y="275" text-anchor="middle" class="node-sub">Bậc 1 (0 cr) → Bậc 2 → Bậc 3</text>
+
+  <line x1="1086" y1="252" x2="1132" y2="252" stroke="#0F766E" stroke-width="1.8" marker-end="url(#m-loop)"/>
+  <text x="1109" y="242" text-anchor="middle" class="edge-lbl" fill="#0F766E">Còn</text>
+
+  <!-- Terminal 4: STOP_NO_STRATEGY -->
+  <rect x="1146" y="556" width="214" height="72" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+  <text x="1253" y="582" text-anchor="middle" class="term-title" fill="#991B1B">④ STOP_NO_STRATEGY</text>
+  <text x="1253" y="600" text-anchor="middle" class="term-sub">Hết chiến lược sửa hợp lệ</text>
+  <text x="1253" y="615" text-anchor="middle" class="term-sub">Gửi v_best + lỗi → HITL</text>
+  <path d="M 1344 294 L 1344 528 L 1253 528 L 1253 552" fill="none" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#m-stop)"/>
+  <rect x="1294" y="458" width="96" height="22" rx="4" fill="#FFFFFF" stroke="#FECACA"/>
+  <text x="1342" y="473" text-anchor="middle" class="edge-lbl" fill="#991B1B">Hết cách sửa</text>
+
+  <!-- Node 7: Tạo v_cand & Chấm lại -->
+  <rect x="1136" y="348" width="180" height="76" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.3"/>
+  <text x="1226" y="378" text-anchor="middle" class="node-title">Thực thi tạo v_cand</text>
+  <text x="1226" y="397" text-anchor="middle" class="node-sub">Render từ Scene Graph</text>
+  <text x="1226" y="412" text-anchor="middle" class="node-sub">&amp; chấm lại 3 tầng</text>
+
+  <line x1="1226" y1="294" x2="1226" y2="344" stroke="#0F766E" stroke-width="1.8" marker-end="url(#m-loop)"/>
+  <text x="1238" y="324" text-anchor="start" class="edge-lbl" fill="#0F766E">Có cách</text>
+
+  <!-- Node 8: Pareto Version Guard -->
+  <rect x="466" y="348" width="248" height="76" rx="8" fill="#F2F7FF" stroke="#1D4ED8" stroke-width="1.4"/>
+  <text x="590" y="374" text-anchor="middle" class="node-title">Pareto Version Guard</text>
+  <text x="590" y="393" text-anchor="middle" class="node-sub">So sánh (P0, độ nặng lỗi, điểm tổng)</text>
+  <text x="590" y="409" text-anchor="middle" class="node-sub">của v_cand so với v_best hiện tại</text>
+
+  <line x1="1136" y1="386" x2="718" y2="386" stroke="#334155" stroke-width="1.8" marker-end="url(#m-main)"/>
+  <rect x="876" y="374" width="106" height="22" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="929" y="389" text-anchor="middle" class="edge-lbl" fill="#334155">Kết quả đo v_cand</text>
+
+  <!-- Nhánh TỐT HƠN: cập nhật v_best quay lên Kiểm định 3 tầng -->
+  <path d="M 590 348 L 590 322 L 732 322 L 732 298" fill="none" stroke="#047857" stroke-width="1.9" marker-end="url(#m-ok)"/>
+  <rect x="614" y="309" width="106" height="20" rx="4" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="667" y="323" text-anchor="middle" class="edge-lbl" fill="#065F46">Tốt hơn → lưu v_best</text>
+
+  <!-- Nhánh TỆ HƠN: đặt nhãn tránh đè mũi tên xuống ở x=994 và x=768 -->
+  <path d="M 590 424 L 590 498 L 1110 498 L 1110 278 L 1132 278" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#m-stop)"/>
+  <rect x="784" y="486" width="234" height="22" rx="4" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="901" y="501" text-anchor="middle" class="edge-lbl" fill="#991B1B">Tệ hơn → ROLLBACK v_best, đánh dấu đã thử</text>
+
+  <!-- Ghi chú trạng thái thứ 5 (nối từ Kiểm định 3 tầng) -->
+  <path d="M 744 294 L 744 528 L 541 528 L 541 552" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#m-main)"/>
+  <rect x="444" y="556" width="194" height="72" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="541" y="582" text-anchor="middle" class="term-title" fill="#334155">⑤ REVIEW_REQUIRED</text>
+  <text x="541" y="600" text-anchor="middle" class="term-sub">Đạt kỹ thuật nhưng Vision</text>
+  <text x="541" y="615" text-anchor="middle" class="term-sub">chưa chạy / độ tin cậy thấp</text>
+
+  <text x="36" y="658" class="node-sub">Công thức Pareto: v_cand được chấp nhận khi giảm số lỗi P0, hoặc giữ nguyên P0 nhưng giảm độ nặng sai số / tăng điểm tổng mà không sinh lỗi mới nghiêm trọng hơn.</text>
+</svg>

@@ -1,0 +1,281 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 900" width="1480" height="900">
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", "Be Vietnam Pro", Arial, sans-serif; }
+      .title { font-size: 21px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 12.5px; fill: #475569; }
+      .zone-title { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+      .box-title { font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .box-text { font-size: 11px; fill: #334155; }
+      .box-sub { font-size: 10px; fill: #64748B; }
+      .badge { font-size: 9.8px; font-weight: 700; }
+      .edge-lbl { font-size: 10px; font-weight: 600; }
+      .leg-title { font-size: 12px; font-weight: 700; fill: #0F172A; }
+      .leg-text { font-size: 11px; fill: #334155; }
+    </style>
+
+    <marker id="arr-data" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C2410C"/>
+    </marker>
+    <marker id="arr-audit" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6D28D9"/>
+    </marker>
+    <marker id="arr-repair" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-stop" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-fb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+
+  <!-- Nền trắng sạch -->
+  <rect width="1480" height="900" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="36" y="42" class="title">Kiến trúc tổng thể: Pipeline tự phát hiện &amp; sửa lỗi ấn phẩm AI (6 vùng)</text>
+  <text x="36" y="64" class="subtitle">Tách rời ảnh nền AI khỏi lớp sản phẩm &amp; chữ (Scene Graph) · Kiểm định 3 tầng · Định tuyến sửa từ rẻ đến đắt · Hoàn tác Pareto &amp; dừng an toàn</text>
+  <line x1="36" y1="78" x2="1444" y2="78" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- ================= VÙNG 1: ĐẦU VÀO & TIỀN KIỂM ================= -->
+  <rect x="36" y="100" width="330" height="250" rx="10" fill="#FFF9F2" stroke="#E5C9A8" stroke-width="1.3"/>
+  <text x="52" y="124" class="zone-title">1 · Đầu vào &amp; Tiền kiểm</text>
+
+  <rect x="52" y="140" width="298" height="72" rx="7" fill="#FFFFFF" stroke="#D9B994" stroke-width="1.1"/>
+  <text x="66" y="160" class="box-title">Brief &amp; Tài sản thương hiệu khóa</text>
+  <text x="66" y="179" class="box-text">@Product (ảnh thật) · @Logo (vector khóa)</text>
+  <text x="66" y="196" class="box-text">@Color Tokens · @Safe-Zone (1:1, 9:16, 16:9)</text>
+
+  <line x1="201" y1="212" x2="201" y2="232" stroke="#C2410C" stroke-width="1.6" marker-end="url(#arr-data)"/>
+
+  <rect x="52" y="236" width="206" height="96" rx="7" fill="#FFFFFF" stroke="#D9B994" stroke-width="1.1"/>
+  <text x="66" y="256" class="box-title">Policy Gate (Preflight)</text>
+  <text x="66" y="275" class="box-text">• Chuẩn hóa NFKC, xóa ký tự ẩn</text>
+  <text x="66" y="292" class="box-text">• Chống lách chữ Cyrillic / leet</text>
+  <text x="66" y="309" class="box-text">• Quét từ cấm &amp; độ dài copy</text>
+  <text x="66" y="324" class="box-sub">Chi phí: 0 credit · chạy trước khi sinh ảnh</text>
+
+  <rect x="272" y="256" width="78" height="56" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="311" y="278" text-anchor="middle" class="badge" fill="#991B1B">STOP</text>
+  <text x="311" y="293" text-anchor="middle" class="badge" fill="#991B1B">POLICY</text>
+  <text x="311" y="306" text-anchor="middle" font-size="9" fill="#B91C1C">Không xuất ảnh</text>
+  <line x1="258" y1="284" x2="269" y2="284" stroke="#B91C1C" stroke-width="1.5" marker-end="url(#arr-stop)"/>
+
+  <!-- ================= VÙNG 2: SINH TÁCH LỚP ================= -->
+  <rect x="404" y="100" width="380" height="250" rx="10" fill="#F4F8FF" stroke="#B8CEEE" stroke-width="1.3"/>
+  <text x="420" y="124" class="zone-title">2 · Sinh tách lớp (Scene Graph)</text>
+
+  <rect x="420" y="140" width="348" height="72" rx="7" fill="#FFFFFF" stroke="#93B4E2" stroke-width="1.1"/>
+  <text x="434" y="160" class="box-title">Clean-Canvas Generator (AI)</text>
+  <text x="434" y="179" class="box-text">Chỉ sinh ảnh nền sạch theo brief: KHÔNG chữ, KHÔNG logo,</text>
+  <text x="434" y="196" class="box-text">KHÔNG vẽ lại sản phẩm; chừa sẵn khoảng trống đặt copy</text>
+
+  <line x1="594" y1="212" x2="594" y2="232" stroke="#C2410C" stroke-width="1.6" marker-end="url(#arr-data)"/>
+
+  <rect x="420" y="236" width="348" height="96" rx="7" fill="#FFFFFF" stroke="#93B4E2" stroke-width="1.1"/>
+  <text x="434" y="256" class="box-title">Scene Graph Compositor (tách 4 lớp độc lập)</text>
+  <rect x="434" y="268" width="76" height="40" rx="5" fill="#EFF6FF" stroke="#60A5FA"/>
+  <text x="472" y="285" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">L1 · Nền</text>
+  <text x="472" y="299" text-anchor="middle" font-size="9" fill="#475569">Clean AI</text>
+  <rect x="518" y="268" width="78" height="40" rx="5" fill="#ECFDF5" stroke="#34D399"/>
+  <text x="557" y="285" text-anchor="middle" font-size="10" font-weight="700" fill="#065F46">L2 · SP thật</text>
+  <text x="557" y="299" text-anchor="middle" font-size="9" fill="#475569">Khóa + bóng</text>
+  <rect x="604" y="268" width="72" height="40" rx="5" fill="#FFFBEB" stroke="#FBBF24"/>
+  <text x="640" y="285" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">L3 · Chữ</text>
+  <text x="640" y="299" text-anchor="middle" font-size="9" fill="#475569">Font UTF-8</text>
+  <rect x="684" y="268" width="70" height="40" rx="5" fill="#F5F3FF" stroke="#A78BFA"/>
+  <text x="719" y="285" text-anchor="middle" font-size="10" font-weight="700" fill="#5B21B6">L4 · CTA</text>
+  <text x="719" y="299" text-anchor="middle" font-size="9" fill="#475569">Pill / Logo</text>
+  <text x="434" y="324" class="box-sub">Sửa lớp nào chỉ render lại từ Scene Graph → không bao giờ bị chữ đè chữ</text>
+
+  <!-- ================= VÙNG 3: KIỂM ĐỊNH 3 TẦNG ================= -->
+  <rect x="822" y="100" width="388" height="250" rx="10" fill="#F8F4FF" stroke="#CEBBEF" stroke-width="1.3"/>
+  <text x="838" y="124" class="zone-title">3 · Kiểm định 3 tầng (Multi-tier Critic)</text>
+
+  <rect x="838" y="140" width="356" height="58" rx="7" fill="#FFFFFF" stroke="#B69BE6" stroke-width="1.1"/>
+  <text x="852" y="159" class="box-title">Tầng 1 · CV xác định</text>
+  <rect x="1102" y="146" width="80" height="18" rx="4" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="1142" y="159" text-anchor="middle" class="badge" fill="#065F46">0 credit</text>
+  <text x="852" y="177" class="box-text">Safe-Zone (C2) · WCAG 2.1 (C4) · CIELAB ΔE (B3)</text>
+  <text x="852" y="191" class="box-sub">Laplacian nét · Độ che khuất SP (B4) · Cỡ chữ (C3)</text>
+
+  <rect x="838" y="207" width="356" height="58" rx="7" fill="#FFFFFF" stroke="#B69BE6" stroke-width="1.1"/>
+  <text x="852" y="226" class="box-title">Tầng 2 · OCR + Nhận diện sản phẩm</text>
+  <rect x="1084" y="213" width="98" height="18" rx="4" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="1133" y="226" text-anchor="middle" class="badge" fill="#1E40AF">Nhanh · rẻ</text>
+  <text x="852" y="244" class="box-text">OCR đọc chữ thật, bắt sai chính tả &amp; chữ đè chữ</text>
+  <text x="852" y="258" class="box-sub">ORB / NCC / Embedding so khớp ảnh sản phẩm gốc</text>
+
+  <rect x="838" y="274" width="356" height="58" rx="7" fill="#FFFFFF" stroke="#B69BE6" stroke-width="1.1"/>
+  <text x="852" y="293" class="box-title">Tầng 3 · Vision / VLM Judge</text>
+  <rect x="1084" y="280" width="98" height="18" rx="4" fill="#F5F3FF" stroke="#DDD6FE"/>
+  <text x="1133" y="293" text-anchor="middle" class="badge" fill="#5B21B6">Ngữ nghĩa</text>
+  <text x="852" y="311" class="box-text">Ánh sáng, bóng tiếp xúc, viền cắt, vật thể AI lạ</text>
+  <text x="852" y="325" class="box-sub">Đúng brief (E2) · Giọng điệu (D4) · Chống nút giả (E4)</text>
+
+  <!-- ================= VÙNG 4: ĐỊNH TUYẾN SỬA LỖI ================= -->
+  <rect x="404" y="406" width="806" height="202" rx="10" fill="#FFFDF0" stroke="#E5D89B" stroke-width="1.3"/>
+  <text x="420" y="430" class="zone-title">4 · Định tuyến sửa lỗi (Strategy Router — sửa từ rẻ đến đắt theo mã lỗi)</text>
+
+  <rect x="420" y="446" width="204" height="108" rx="7" fill="#FFFFFF" stroke="#D9C56F" stroke-width="1.1"/>
+  <rect x="432" y="456" width="82" height="18" rx="4" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="473" y="469" text-anchor="middle" class="badge" fill="#065F46">BẬC 1 · 0 cr</text>
+  <text x="432" y="489" class="box-title">Sửa Scene Graph</text>
+  <text x="432" y="507" class="box-text">• Dịch tọa độ vào Safe-Zone</text>
+  <text x="432" y="523" class="box-text">• Xếp lại tầng chữ (re-stack)</text>
+  <text x="432" y="539" class="box-text">• Đổi nền pill / tương phản</text>
+
+  <rect x="640" y="446" width="194" height="108" rx="7" fill="#FFFFFF" stroke="#D9C56F" stroke-width="1.1"/>
+  <rect x="652" y="456" width="82" height="18" rx="4" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="693" y="469" text-anchor="middle" class="badge" fill="#1E40AF">BẬC 2 · thấp</text>
+  <text x="652" y="489" class="box-title">Sửa cục bộ / màu</text>
+  <text x="652" y="507" class="box-text">• Cân bằng màu CIELAB</text>
+  <text x="652" y="523" class="box-text">• Xử lý viền cắt &amp; bóng đổ</text>
+  <text x="652" y="539" class="box-text">• Inpaint vùng nền nhỏ</text>
+
+  <rect x="850" y="446" width="194" height="108" rx="7" fill="#FFFFFF" stroke="#D9C56F" stroke-width="1.1"/>
+  <rect x="862" y="456" width="82" height="18" rx="4" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="903" y="469" text-anchor="middle" class="badge" fill="#9A3412">BẬC 3 · cao</text>
+  <text x="862" y="489" class="box-title">Nâng cấp model AI</text>
+  <text x="862" y="507" class="box-text">• Sinh lại nền sạch mới</text>
+  <text x="862" y="523" class="box-text">• Nâng bậc model mạnh hơn</text>
+  <text x="862" y="539" class="box-text">• Siết prompt vùng trống</text>
+
+  <rect x="1060" y="462" width="134" height="76" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="1127" y="486" text-anchor="middle" class="badge" fill="#991B1B">STOP_NO_STRATEGY</text>
+  <text x="1127" y="505" text-anchor="middle" font-size="10" fill="#7F1D1D">Hết phép sửa hợp lệ</text>
+  <text x="1127" y="520" text-anchor="middle" font-size="10" fill="#7F1D1D">→ chuyển người duyệt</text>
+
+  <line x1="624" y1="500" x2="637" y2="500" stroke="#0F766E" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arr-repair)"/>
+  <line x1="834" y1="500" x2="847" y2="500" stroke="#0F766E" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arr-repair)"/>
+  <line x1="1044" y1="500" x2="1057" y2="500" stroke="#B91C1C" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arr-stop)"/>
+
+  <text x="420" y="582" class="box-sub">Nguyên tắc: không sửa mù quáng bằng cách phủ lớp tối lên chữ cũ hay che sản phẩm; mỗi mã lỗi ánh xạ tới đúng bậc sửa nhỏ nhất còn hiệu lực.</text>
+
+  <!-- ================= VÙNG 5: ĐIỀU PHỐI & AN TOÀN ================= -->
+  <rect x="36" y="406" width="330" height="202" rx="10" fill="#F2F7FF" stroke="#B4C9EA" stroke-width="1.3"/>
+  <text x="52" y="430" class="zone-title">5 · Điều phối &amp; An toàn (Orchestrator)</text>
+
+  <rect x="52" y="446" width="298" height="44" rx="6" fill="#FFFFFF" stroke="#93B4E2" stroke-width="1.1"/>
+  <text x="66" y="465" class="box-title">Version Store (v0, v1, … vn)</text>
+  <text x="66" y="481" class="box-sub">Lưu ảnh, Scene Graph JSON, báo cáo lỗi &amp; mã băm SHA-256</text>
+
+  <rect x="52" y="498" width="298" height="44" rx="6" fill="#FFFFFF" stroke="#93B4E2" stroke-width="1.1"/>
+  <text x="66" y="517" class="box-title">Pareto Rollback Guard</text>
+  <text x="66" y="533" class="box-sub">Bản mới tệ hơn v_best → hoàn tác ngay, đánh dấu đã thử</text>
+
+  <rect x="52" y="550" width="298" height="44" rx="6" fill="#FFFFFF" stroke="#93B4E2" stroke-width="1.1"/>
+  <text x="66" y="569" class="box-title">Termination &amp; Anti-Cheat Guard</text>
+  <text x="66" y="585" class="box-sub">Chặn deadlock · Trần vòng / credit · Không nới ngưỡng</text>
+
+  <!-- ================= VÙNG 6: XUẤT BẢN, HITL & PHẢN HỒI ================= -->
+  <rect x="36" y="656" width="1174" height="148" rx="10" fill="#F2FAF7" stroke="#A7D8C5" stroke-width="1.3"/>
+  <text x="52" y="680" className="zone-title">6 · Xuất bản, Người duyệt (HITL) &amp; Vòng cải tiến liên tục</text>
+
+  <rect x="52" y="698" width="330" height="84" rx="7" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2"/>
+  <rect x="66" y="709" width="90" height="18" rx="4" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="111" y="722" text-anchor="middle" class="badge" fill="#065F46">APPROVE</text>
+  <text x="66" y="744" class="box-title">Release Gate (Lưu thư viện / Xuất bản)</text>
+  <text x="66" y="762" class="box-text">Chỉ mở khi P0 = 0, Vision Must đạt,</text>
+  <text x="66" y="776" class="box-sub">không vi phạm chính sách và đúng sản phẩm gốc</text>
+
+  <rect x="436" y="698" width="360" height="84" rx="7" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+  <rect x="450" y="709" width="118" height="18" rx="4" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="509" y="722" text-anchor="middle" class="badge" fill="#92400E">REVIEW_REQUIRED</text>
+  <text x="450" y="744" class="box-title">Hàng đợi người duyệt (HITL)</text>
+  <text x="450" y="762" class="box-text">Nhận các ca STOP_POLICY, STOP_NO_STRATEGY,</text>
+  <text x="450" y="776" class="box-sub">STOP_CAP / DEADLOCK kèm ảnh v_best &amp; JSON lỗi</text>
+
+  <rect x="850" y="698" width="344" height="84" rx="7" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <rect x="864" y="709" width="102" height="18" rx="4" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="915" y="722" text-anchor="middle" class="badge" fill="#1E40AF">TELEMETRY</text>
+  <text x="864" y="744" class="box-title">Phân tích lỗi Pareto &amp; Cải tiến</text>
+  <text x="864" y="762" class="box-text">Thống kê tỷ lệ trượt, số vòng TB, credit/ảnh</text>
+  <text x="864" y="776" class="box-sub">→ Siết luật từ cấm, mẫu bố cục &amp; prompt nền</text>
+
+  <line x1="382" y1="740" x2="432" y2="740" stroke="#1D4ED8" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-fb)"/>
+  <line x1="796" y1="740" x2="846" y2="740" stroke="#1D4ED8" stroke-width="1.4" marker-end="url(#arr-fb)"/>
+
+  <!-- ================= HỘP CHÚ GIẢI (LEGEND) ================= -->
+  <rect x="1238" y="100" width="206" height="310" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="1256" y="126" class="leg-title">Chú giải (Legend)</text>
+  <line x1="1256" y1="136" x2="1426" y2="136" stroke="#E2E8F0" stroke-width="1"/>
+
+  <line x1="1256" y1="164" x2="1300" y2="164" stroke="#C2410C" stroke-width="2" marker-end="url(#arr-data)"/>
+  <text x="1310" y="168" class="leg-text">Luồng dữ liệu / ảnh</text>
+
+  <line x1="1256" y1="196" x2="1300" y2="196" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-audit)"/>
+  <text x="1310" y="200" class="leg-text">Tín hiệu kiểm định</text>
+
+  <line x1="1256" y1="228" x2="1300" y2="228" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-repair)"/>
+  <text x="1310" y="232" class="leg-text">Vòng lặp tự sửa</text>
+
+  <line x1="1256" y1="260" x2="1300" y2="260" stroke="#B91C1C" stroke-width="2" marker-end="url(#arr-stop)"/>
+  <text x="1310" y="264" class="leg-text">Dừng an toàn / hoàn tác</text>
+
+  <line x1="1256" y1="292" x2="1300" y2="292" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-fb)"/>
+  <text x="1310" y="296" class="leg-text">Phản hồi cải tiến</text>
+
+  <line x1="1256" y1="316" x2="1426" y2="316" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1256" y="338" font-size="10.5" font-weight="700" fill="#0F172A">Nguyên tắc cốt lõi</text>
+  <text x="1256" y="356" font-size="10" fill="#475569">• Không đè chữ mới lên chữ cũ</text>
+  <text x="1256" y="372" font-size="10" fill="#475569">• Không phủ tối che sản phẩm</text>
+  <text x="1256" y="388" font-size="10" fill="#475569">• Thiếu bằng chứng → dừng duyệt</text>
+
+  <!-- Hộp chỉ số theo dõi bên dưới Legend -->
+  <rect x="1238" y="434" width="206" height="174" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="1256" y="460" class="leg-title">Chỉ số cần theo dõi</text>
+  <line x1="1256" y1="470" x2="1426" y2="470" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1256" y="492" font-size="10.5" fill="#334155">• Tỷ lệ tự sửa đạt (FIX-ON)</text>
+  <text x="1256" y="512" font-size="10.5" fill="#334155">• Đối chứng FIX-OFF (bắt buộc)</text>
+  <text x="1256" y="532" font-size="10.5" fill="#334155">• Báo nhầm trên ảnh sạch (0%)</text>
+  <text x="1256" y="552" font-size="10.5" fill="#334155">• Tỷ lệ hoàn tác / tụt điểm</text>
+  <text x="1256" y="572" font-size="10.5" fill="#334155">• Credit / ảnh &amp; số vòng TB</text>
+  <text x="1256" y="592" font-size="10.5" fill="#334155">• Độ đồng thuận Vision ↔ Người</text>
+
+  <!-- ================= CÁC MŨI TÊN LIÊN VÙNG ================= -->
+  <!-- Vùng 1 -> Vùng 2 (đạt tiền kiểm) -->
+  <line x1="366" y1="176" x2="400" y2="176" stroke="#C2410C" stroke-width="2" marker-end="url(#arr-data)"/>
+  <text x="383" y="168" text-anchor="middle" class="edge-lbl" fill="#9A3412">OK</text>
+
+  <!-- Vùng 2 -> Vùng 3 (ảnh ghép v_i) -->
+  <line x1="784" y1="224" x2="818" y2="224" stroke="#C2410C" stroke-width="2" marker-end="url(#arr-data)"/>
+  <text x="801" y="216" text-anchor="middle" class="edge-lbl" fill="#9A3412">vᵢ</text>
+
+  <!-- Vùng 3 -> Vùng 4 (báo cáo mã lỗi) -->
+  <line x1="1016" y1="350" x2="1016" y2="402" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-audit)"/>
+  <text x="1026" y="382" class="edge-lbl" fill="#5B21B6">Danh sách mã lỗi (P0/P1)</text>
+
+  <!-- Vùng 4 -> Vùng 5 (kế hoạch sửa & cập nhật phiên bản) -->
+  <line x1="404" y1="504" x2="370" y2="504" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-repair)"/>
+  <text x="387" y="494" text-anchor="middle" class="edge-lbl" fill="#0F766E">v_cand</text>
+
+  <!-- Vùng 5 -> Vùng 2 (quay lại render lại từ Scene Graph / AI) -->
+  <path d="M 300 406 L 300 374 L 594 374 L 594 354" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-repair)"/>
+  <text x="448" y="368" text-anchor="middle" class="edge-lbl" fill="#0F766E">Thực thi kế hoạch sửa (vᵢ → vᵢ₊₁)</text>
+
+  <!-- Vùng 1 (STOP_POLICY) -> Vùng 6 (HITL) dọc mép trái ngoài -->
+  <path d="M 311 312 L 311 364 L 22 364 L 22 740 L 48 740" fill="none" stroke="#B91C1C" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-stop)"/>
+  <text x="148" y="384" text-anchor="middle" class="edge-lbl" fill="#991B1B">STOP_POLICY → HITL</text>
+
+  <!-- Vùng 5 -> Vùng 6 (APPROVE / STOP_CAP / DEADLOCK) -->
+  <line x1="186" y1="608" x2="186" y2="652" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-repair)"/>
+  <text x="176" y="634" text-anchor="end" class="edge-lbl" fill="#065F46">Đạt chuẩn → Release Gate</text>
+
+  <path d="M 290 608 L 290 634 L 540 634 L 540 652" fill="none" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#arr-stop)"/>
+  <text x="415" y="628" text-anchor="middle" class="edge-lbl" fill="#991B1B">STOP_CAP / DEADLOCK</text>
+
+  <!-- Vùng 4 (STOP_NO_STRATEGY) -> Vùng 6 (HITL) -->
+  <path d="M 1127 538 L 1127 630 L 680 630 L 680 652" fill="none" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#arr-stop)"/>
+  <text x="900" y="624" text-anchor="middle" class="edge-lbl" fill="#991B1B">STOP_NO_STRATEGY → Người duyệt</text>
+
+  <!-- Vùng 6 (Telemetry) -> vòng phản hồi lên Legend/mép phải về Vùng 1/3/4 -->
+  <path d="M 1194 740 L 1458 740 L 1458 92 L 1016 92 L 1016 97" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr-fb)"/>
+  <text x="1238" y="88" text-anchor="middle" class="edge-lbl" fill="#1E40AF">Cải tiến luật kiểm định, prompt nền &amp; Router theo dữ liệu lỗi thật</text>
+
+  <!-- Footer chú thích nhỏ -->
+  <text x="36" y="844" class="box-sub">Ghi chú thiết kế: Bản lý thuyết tổng quát áp dụng cho mọi định dạng ảnh tĩnh quảng cáo thương hiệu (1:1, 9:16, 16:9). Có thể mở rộng sang video bằng cách bổ sung kiểm định khung hình theo thời gian &amp; âm thanh ở Tầng 1–2.</text>
+  <text x="36" y="866" class="box-sub">Nguồn: Đề bài Option A — Self-correcting creative pipeline (Vita Dream). Chưa kèm số liệu thực nghiệm.</text>
+</svg>
