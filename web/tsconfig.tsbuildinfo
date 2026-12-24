@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/components/casestudiestab.tsx","./src/components/header.tsx","./src/components/integrationtab.tsx","./src/components/livesandboxtab.tsx","./src/components/overviewtab.tsx","./src/engine/browserpipeline.ts"],"version":"5.9.3"}
+{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/components/democasestab.tsx","./src/components/header.tsx","./src/components/overviewtab.tsx"],"version":"5.9.3"}

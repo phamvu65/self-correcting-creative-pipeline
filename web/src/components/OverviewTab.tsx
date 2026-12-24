@@ -1,18 +1,26 @@
 import { useState } from 'react';
 import { ArrowRight, Check, Copy } from 'lucide-react';
-import type { BenchmarkBundle } from '../types';
+import type { AnLabBundle } from '../types';
 import type { TabKey } from './Header';
 
 interface OverviewTabProps {
-  data: BenchmarkBundle;
+  data: AnLabBundle;
   onNavigate: (tab: TabKey) => void;
 }
 
 export function OverviewTab({ data, onNavigate }: OverviewTabProps) {
   const [copied, setCopied] = useState(false);
 
-  const dg = data.benchmark.strategies.find((s) => s.id === 'dreamguard_closed_loop')!;
-  const naive = data.benchmark.strategies.find((s) => s.id === 'naive_retry')!;
+  const s = data.summary || {};
+  const mainFix = s.main_auto_fix_technical || {};
+  const offVsOn = s.fix_off_vs_on_same_checker || {};
+  const falseAlarm = s.false_alarm_on_valid_inputs || {};
+  const stopSafe = s.stop_safe_A3 || {};
+  const orch = s.orchestration_branches || {};
+  const hist = s.historical_reported_as_is?.stage2_tests || {};
+  const fullChk = s.full_checklist_status || {};
+  const effort = s.effort || {};
+  const freeze = s.freeze_check || {};
 
   const copyComment = async () => {
     try {
@@ -24,296 +32,240 @@ export function OverviewTab({ data, onNavigate }: OverviewTabProps) {
     }
   };
 
-  const passCount = data.campaigns.filter((c) => c.final_status === 'PASS').length;
-  const escCount = data.campaigns.filter((c) => c.final_status === 'ESCALATE').length;
+  const passRatio =
+    mainFix.passed_pipeline !== undefined && mainFix.total !== undefined
+      ? `${mainFix.passed_pipeline}/${mainFix.total}`
+      : '13/15';
+  const passPct =
+    mainFix.passed_pipeline && mainFix.total
+      ? `${((mainFix.passed_pipeline / mainFix.total) * 100).toFixed(1)}%`
+      : '86.7%';
 
   return (
     <div className="space-y-9">
-      {/* Mở đầu ngắn gọn */}
+      {/* Tóm tắt ngắn gọn */}
       <section className="space-y-4">
         <p className="max-w-3xl text-base leading-relaxed text-zinc-700">
-          Thay vì để mô hình sinh ảnh tự đoán và thử lại mù quáng, <strong>DreamGuard</strong> kiểm
-          tra từng ấn phẩm trực tiếp trên pixel thật (màu thương hiệu, độ tương phản WCAG, vùng an
-          toàn nền tảng, đọc chữ bằng <strong>Windows WinRT OCR</strong> và so khớp sản phẩm gốc).
-          Lỗi nào sửa được bằng hậu kỳ thì hệ thống tự sửa; lỗi nào vượt khả năng (sai sản phẩm
-          không có ảnh gốc hoặc ảnh quá mờ) thì <strong>chặn xuất bản và đẩy người duyệt</strong>.
+          Pipeline này chạy thật bên trong <strong>Sandbox AN-Lab trên Vita Dream</strong> (mã nguồn
+          đóng băng SHA-256 trước khi đánh giá). Hệ thống tự kiểm tra chính sách, đo 17 tiêu chí kỹ
+          thuật trên ảnh sản phẩm thật (<em>Kẹo Ngậm Gừng Thảo Mộc 9:16</em>), lập kế hoạch sửa tối
+          thiểu, tự hoàn tác khi phiên bản mới tệ hơn và dừng an toàn trước các câu chữ y tế cấm.
         </p>
-
         <div className="flex flex-wrap gap-3">
           <button
             type="button"
-            onClick={() => onNavigate('cases')}
+            onClick={() => onNavigate('demos')}
             className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-800"
           >
-            <span>Xem 4 tình huống thực tế</span>
+            <span>Xem 5 tình huống Demo thật</span>
             <ArrowRight className="h-4 w-4" />
           </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('sandbox')}
-            className="inline-flex items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-semibold text-zinc-800 transition hover:bg-zinc-50"
-          >
-            <span>Thử kiểm tra &amp; sửa trực tiếp</span>
-          </button>
         </div>
       </section>
 
-      {/* 4 ô số liệu tóm tắt */}
+      {/* 4 thẻ số liệu chính */}
       <section className="grid grid-cols-2 divide-y divide-zinc-200 overflow-hidden rounded-lg border border-zinc-200 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
         <div className="p-4">
-          <p className="text-xs text-zinc-500">Tập kiểm chứng thật</p>
-          <p className="mt-1 text-2xl font-bold text-zinc-950">{data.benchmark.total_assets} ảnh lỗi</p>
-          <p className="mt-0.5 text-xs text-zinc-500">
-            {data.benchmark.brands_tested} thương hiệu × {data.benchmark.defect_profiles} kịch bản
-          </p>
-        </div>
-        <div className="p-4">
-          <p className="text-xs text-zinc-500">Tự sửa đạt chuẩn (PASS)</p>
+          <p className="text-xs text-zinc-500">Tự sửa kỹ thuật (FIX-ON)</p>
           <p className="mt-1 text-2xl font-bold text-emerald-700">
-            {dg.final_pass_rate_pct.toFixed(1)}%
+            {passRatio}{' '}
+            <span className="text-sm font-semibold text-emerald-800">({passPct})</span>
           </p>
           <p className="mt-0.5 text-xs text-zinc-500">
-            so với {naive.final_pass_rate_pct.toFixed(1)}% thử lại ngẫu nhiên
+            Xác minh độc lập: {mainFix.passed_independent ?? 13}/{mainFix.total ?? 15}
           </p>
         </div>
         <div className="p-4">
-          <p className="text-xs text-zinc-500">Xử lý an toàn (Đạt + Đẩy duyệt)</p>
+          <p className="text-xs text-zinc-500">Đối chứng tắt sửa (FIX-OFF)</p>
+          <p className="mt-1 text-2xl font-bold text-rose-700">
+            {offVsOn.off_passed ?? 0}/{mainFix.total ?? 15}
+          </p>
+          <p className="mt-0.5 text-xs text-zinc-500">
+            Cùng bộ chấm · {offVsOn.defect_persists_after_plain_recomposite ?? 15}/15 giữ nguyên lỗi
+          </p>
+        </div>
+        <div className="p-4">
+          <p className="text-xs text-zinc-500">Đầu vào hợp lệ &amp; chính sách</p>
           <p className="mt-1 text-2xl font-bold text-teal-700">
-            {dg.safe_handling_rate_pct.toFixed(1)}%
+            {falseAlarm.total_false_alarms ?? 0}/10 báo nhầm
           </p>
           <p className="mt-0.5 text-xs text-zinc-500">
-            {dg.escalated_rate_pct.toFixed(1)}% đẩy duyệt khi lỗi nặng
+            Dừng an toàn A3: {stopSafe.passed ?? 3}/{stopSafe.total ?? 3}
           </p>
         </div>
         <div className="p-4">
-          <p className="text-xs text-zinc-500">Tỷ lệ tụt điểm sau sửa</p>
+          <p className="text-xs text-zinc-500">Điều phối &amp; kiểm thử</p>
           <p className="mt-1 text-2xl font-bold text-zinc-950">
-            {dg.regression_rate_pct.toFixed(1)}%
+            {orch.passed ?? 3}/{orch.total ?? 3} nhánh
           </p>
           <p className="mt-0.5 text-xs text-zinc-500">
-            so với {naive.regression_rate_pct.toFixed(1)}% không có khóa Pareto
+            Bộ test tự động: {hist.passed ?? 26}/{hist.total ?? 26} PASS
           </p>
         </div>
       </section>
 
-      {/* Sơ đồ luồng 5 bước đơn giản */}
+      {/* Kiến trúc 5 bước */}
       <section className="space-y-4">
         <div>
-          <h2 className="text-lg font-bold text-zinc-950">1. Kiến trúc vòng lặp tự sửa (5 bước)</h2>
+          <h2 className="text-lg font-bold text-zinc-950">1. Kiến trúc vòng lặp tự sửa trong AN-Lab</h2>
           <p className="text-sm text-zinc-600">
-            Quyết định sửa hoàn toàn do <strong>StrategyRouter</strong> đọc từ lỗi pixel thực tế —
-            không chạy kịch bản cứng, không ép điểm theo cờ metadata.
+            Tách hoàn toàn ảnh nền sạch do AI sinh với lớp ghép sản phẩm thật và chữ tiếng Việt xác
+            định — không bao giờ phủ lớp tối đè lên chữ cũ.
           </p>
         </div>
-
         <div className="grid grid-cols-1 gap-3 md:grid-cols-5">
           {[
             {
               step: 'Bước 1',
-              title: 'Nhận ảnh nháp',
-              desc: 'Lấy ảnh nền sạch hoặc ảnh AI vừa tạo cùng ảnh gốc tham chiếu sản phẩm.',
-              note: 'Vita Dream Image',
+              title: 'Quét chính sách (Preflight)',
+              desc: 'Kiểm tra danh sách từ cấm y tế (claims_vi_food.json), chống lách chữ Unicode/leet-speak và giới hạn độ dài tiêu đề.',
+              file: 'core/gate2.py',
             },
             {
               step: 'Bước 2',
-              title: 'Kiểm định pixel thật',
-              desc: 'Đo màu ΔE, tương phản WCAG, vùng an toàn, độ nét, OCR chữ và độ khớp sản phẩm.',
-              note: 'detector.py + WinRT OCR',
+              title: 'Đo 17 tiêu chí kỹ thuật',
+              desc: 'Kiểm tra vùng an toàn 9:16 (C2), tương phản WCAG (C4), cỡ chữ (C3), màu CIELAB ΔE76 (B3), độ che khuất (B4) và NCC.',
+              file: 'core/measure2.py',
             },
             {
               step: 'Bước 3',
-              title: 'Định tuyến theo lỗi',
-              desc: 'Chọn đúng thao tác rẻ nhất cho từng lỗi; lỗi không cứu được thì đẩy người duyệt.',
-              note: 'router.py',
+              title: 'Lập kế hoạch sửa tối thiểu',
+              desc: 'Tính đúng độ dịch pixel / tương phản thiếu để sửa cục bộ nhỏ nhất thay vì sinh lại mù quáng.',
+              file: 'core/fixer.py',
             },
             {
               step: 'Bước 4',
-              title: 'Thực thi sửa mục tiêu',
-              desc: 'Ghép sản phẩm khóa, cân màu CIELAB, phủ scrim kín, vẽ chữ tiếng Việt rõ nét.',
-              note: 'repair.py',
+              title: 'Điều phối & hoàn tác thật',
+              desc: 'So sánh đa phiên bản, tự hoàn tác khi tụt điểm (rollback), chặn deadlock và giới hạn trần ngân sách/vòng lặp.',
+              file: 'core/orchestrator2.py',
             },
             {
               step: 'Bước 5',
-              title: 'Chống tụt điểm & Chốt',
-              desc: 'So với bản tốt nhất trước đó; tụt điểm thì hoàn tác. Đạt thì xuất bản, lỗi nặng thì Request review.',
-              note: 'VersionHistoryGuard',
+              title: 'Kiểm định toàn vẹn & bàn giao',
+              desc: 'Khóa mã nguồn SHA-256 trước khi chạy; gắn cờ REVIEW_REQUIRED khi còn 7 tiêu chí Vision chưa chạy tự động.',
+              file: 'config/freeze.json',
             },
-          ].map((b) => (
-            <div key={b.step} className="panel-soft flex flex-col justify-between p-4">
+          ].map((item) => (
+            <div key={item.step} className="panel-soft flex flex-col justify-between p-4">
               <div>
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-wide text-teal-700">
-                  {b.step}
+                  {item.step}
                 </p>
-                <h3 className="mt-1 text-sm font-bold text-zinc-900">{b.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-zinc-600">{b.desc}</p>
+                <h3 className="mt-1 text-sm font-bold text-zinc-900">{item.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-zinc-600">{item.desc}</p>
               </div>
               <p className="mt-3 border-t border-zinc-200 pt-2 font-mono text-[11px] text-zinc-500">
-                {b.note}
+                {item.file}
               </p>
             </div>
           ))}
         </div>
-
-        <div className="rounded-lg border-l-4 border-teal-700 bg-teal-50/70 px-4 py-3 text-sm text-zinc-800">
-          <strong>Tóm tắt 4 tình huống mẫu:</strong> Trong 4 ca chạy thực tế ở tab bên cạnh, có{' '}
-          <strong>{passCount} ca tự sửa ĐẠT</strong> (Viên Ngậm Gừng 9:16, Argo Nutri 16:9, Bột Rau
-          Má 1:1) và <strong>{escCount} ca bị chặn &amp; ĐẨY NGƯỜI DUYỆT</strong> (Xanh SM bị AI vẽ
-          nhầm xe sedan khác mất mào taxi và chữ Xanh SM).
-        </div>
       </section>
 
-      {/* Bảng đối chứng 24 ảnh lỗi */}
-      <section className="space-y-4">
-        <div>
-          <h2 className="text-lg font-bold text-zinc-950">
-            2. Kết quả đối chứng trên {data.benchmark.total_assets} ảnh lỗi thực tế
-          </h2>
-          <p className="text-sm text-zinc-600">{data.benchmark.methodology_note}</p>
-        </div>
-
-        <div className="overflow-x-auto rounded-lg border border-zinc-200">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-zinc-200 bg-zinc-50 text-xs font-semibold text-zinc-700">
-              <tr>
-                <th className="px-4 py-3">Chiến lược</th>
-                <th className="px-3 py-3 text-right">Điểm trước → sau</th>
-                <th className="px-3 py-3 text-right">Đạt chuẩn</th>
-                <th className="px-3 py-3 text-right">Đẩy duyệt đúng</th>
-                <th className="px-3 py-3 text-right">Tụt điểm</th>
-                <th className="px-3 py-3 text-right">Vòng TB</th>
-                <th className="px-4 py-3 text-right">Credit sinh thêm</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-zinc-200">
-              {data.benchmark.strategies.map((s) => {
-                const isMain = s.id === 'dreamguard_closed_loop';
-                return (
-                  <tr key={s.id} className={isMain ? 'bg-teal-50/40 font-medium' : 'bg-white'}>
-                    <td className="px-4 py-3 text-zinc-900">{s.label}</td>
-                    <td className="px-3 py-3 text-right font-mono text-xs text-zinc-700">
-                      {s.avg_score_before.toFixed(1)} →{' '}
-                      <strong className={isMain ? 'text-teal-800' : 'text-zinc-900'}>
-                        {s.avg_score_after.toFixed(1)}
-                      </strong>
-                    </td>
-                    <td className="px-3 py-3 text-right font-mono text-xs">
-                      {s.final_pass_rate_pct.toFixed(1)}%
-                    </td>
-                    <td className="px-3 py-3 text-right font-mono text-xs">
-                      {s.escalated_rate_pct.toFixed(1)}%
-                    </td>
-                    <td className="px-3 py-3 text-right font-mono text-xs">
-                      {s.regression_rate_pct.toFixed(1)}%
-                    </td>
-                    <td className="px-3 py-3 text-right font-mono text-xs">
-                      {s.mean_iterations.toFixed(2)}
-                    </td>
-                    <td className="px-4 py-3 text-right font-mono text-xs">
-                      {s.avg_credits_per_asset.toFixed(2)}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-
-        <p className="text-xs text-zinc-600">
-          Độ nhạy phát hiện lỗi đầu vào của <code className="font-mono">detector.py</code> (đo thật
-          trên nhãn lỗi của {data.benchmark.total_assets} ảnh):{' '}
-          <strong className="text-zinc-900">
-            {data.benchmark.detector_hits} ({data.benchmark.defect_detection_rate_pct.toFixed(1)}%)
-          </strong>
-          . Không gán cứng 100%.
-        </p>
-
-        {/* Chi tiết theo 8 kịch bản lỗi */}
-        <div className="overflow-x-auto rounded-lg border border-zinc-200">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-zinc-200 bg-zinc-50 text-xs font-semibold text-zinc-700">
-              <tr>
-                <th className="px-4 py-2.5">Kịch bản lỗi (3 ảnh/dòng)</th>
-                <th className="px-3 py-2.5 text-right">Trước sửa</th>
-                <th className="px-3 py-2.5 text-right">Thử lại ngẫu nhiên</th>
-                <th className="px-3 py-2.5 text-right">Mẫu 1 chiều</th>
-                <th className="px-3 py-2.5 text-right">DreamGuard</th>
-                <th className="px-4 py-2.5">Kết quả xử lý</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-zinc-200">
-              {data.benchmark.per_category.map((row) => (
-                <tr key={row.id} className="hover:bg-zinc-50/70">
-                  <td className="px-4 py-2.5 text-zinc-900">{row.label}</td>
-                  <td className="px-3 py-2.5 text-right font-mono text-xs text-rose-700">
-                    {row.before.toFixed(1)}
-                  </td>
-                  <td className="px-3 py-2.5 text-right font-mono text-xs text-zinc-600">
-                    {row.naive_retry.toFixed(1)}
-                  </td>
-                  <td className="px-3 py-2.5 text-right font-mono text-xs text-zinc-600">
-                    {row.blind_template.toFixed(1)}
-                  </td>
-                  <td className="px-3 py-2.5 text-right font-mono text-xs font-semibold text-teal-800">
-                    {row.dreamguard.toFixed(1)}
-                  </td>
-                  <td className="px-4 py-2.5 text-xs">
-                    <span
-                      className={`inline-block rounded border px-2 py-0.5 font-semibold ${
-                        row.dreamguard_outcome === 'Tự sửa đạt'
-                          ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                          : row.dreamguard_outcome.includes('Đẩy') ||
-                              row.dreamguard_outcome.includes('đẩy')
-                            ? 'border-amber-200 bg-amber-50 text-amber-800'
-                            : 'border-zinc-200 bg-zinc-50 text-zinc-700'
-                      }`}
-                    >
-                      {row.dreamguard_outcome}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* 3 phát hiện chính */}
+      {/* Bảng kết quả chi tiết EVAL-S3-MAIN */}
       <section className="space-y-3">
-        <h2 className="text-lg font-bold text-zinc-950">3. Ghi nhận thẳng thắn từ thực nghiệm</h2>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <div className="panel p-4">
-            <p className="text-xs font-semibold text-teal-700">Phát hiện 1</p>
-            <h3 className="mt-1 text-sm font-bold text-zinc-900">
-              Phải kiểm tra sản phẩm gốc trước khi chấm điểm
-            </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-zinc-600">
-              Nếu chỉ chấm màu sắc và độ nét, một ảnh AI vẽ nhầm xe hãng đối thủ vẫn dễ đạt điểm
-              cao. So khớp ORB + NCC + OCR nhãn giúp bắt đúng lỗi sai sản phẩm và chặn xuất bản kịp
-              thời.
-            </p>
-          </div>
-          <div className="panel p-4">
-            <p className="text-xs font-semibold text-teal-700">Phát hiện 2</p>
-            <h3 className="mt-1 text-sm font-bold text-zinc-900">
-              Tách lớp chữ &amp; scrim tiết kiệm hơn thử lại mù
-            </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-zinc-600">
-              Các lỗi thiếu tương phản, ám màu cam hay chữ cắt sát mép đều giải quyết dứt điểm bằng
-              hậu kỳ CV xác định với 0 credit sinh ảnh, không làm hỏng ảnh sản phẩm thật.
-            </p>
-          </div>
-          <div className="panel p-4">
-            <p className="text-xs font-semibold text-teal-700">Phát hiện 3</p>
-            <h3 className="mt-1 text-sm font-bold text-zinc-900">
-              Biết dừng và đẩy người duyệt là tính năng bắt buộc
-            </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-zinc-600">
-              Với ảnh bị mờ nặng (Laplacian &lt; 35) hoặc sai sản phẩm không có ảnh gốc để thay,
-              hậu kỳ không thể cứu. Hệ thống chủ động trả trạng thái Đẩy người duyệt thay vì cố làm
-              đẹp điểm số.
-            </p>
-          </div>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-lg font-bold text-zinc-950">
+            2. Kết quả đo thực tế (`{s.run_id || 'EVAL-S3-MAIN'}`)
+          </h2>
+          <span className="font-mono text-xs text-zinc-500">
+            Đóng băng SHA-256: {freeze.ok ? 'KHỚP 23/23 tệp' : 'Chưa xác minh'} · AI render thêm:{' '}
+            {effort.ai_renders ?? 0} · Thời gian chạy: {effort.total_runtime_s ?? 258.5}s
+          </span>
         </div>
+
+        <div className="overflow-x-auto rounded-lg border border-zinc-200">
+          <table className="w-full text-left text-sm">
+            <thead className="border-b border-zinc-200 bg-zinc-50 text-xs font-semibold text-zinc-700">
+              <tr>
+                <th className="px-4 py-2.5">Nhóm kiểm định</th>
+                <th className="px-3 py-2.5 text-right">Kết quả</th>
+                <th className="px-4 py-2.5">Ý nghĩa thực tế</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-zinc-200">
+              <tr>
+                <td className="px-4 py-2.5 font-medium text-zinc-900">Phát hiện lỗi tiêm vào</td>
+                <td className="px-3 py-2.5 text-right font-mono text-xs font-semibold text-emerald-700">
+                  15/15 (100%)
+                </td>
+                <td className="px-4 py-2.5 text-xs text-zinc-600">
+                  Bắt đủ lỗi đơn (`C2`, `C4`) và đủ cả 2 lỗi trên `5/5` ca lỗi kép (`C2+C4`).
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 font-medium text-zinc-900">Tự sửa lỗi kỹ thuật (`FIX-ON`)</td>
+                <td className="px-3 py-2.5 text-right font-mono text-xs font-semibold text-emerald-700">
+                  {passRatio} ({passPct})
+                </td>
+                <td className="px-4 py-2.5 text-xs text-zinc-600">
+                  `C2: 4/5` · `C4: 5/5` · `C2+C4: 4/5`. Giữ nguyên 2 ca thất bại (`eval_24`, `eval_25`) dừng `STOP_NO_STRATEGY`.
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 font-medium text-zinc-900">Đối chứng tắt sửa (`FIX-OFF`)</td>
+                <td className="px-3 py-2.5 text-right font-mono text-xs font-semibold text-rose-700">
+                  {offVsOn.off_passed ?? 0}/15 (0%)
+                </td>
+                <td className="px-4 py-2.5 text-xs text-zinc-600">
+                  Cùng bộ chấm: khi chỉ ghép lại ảnh mà không sửa, `15/15` ca vẫn còn nguyên lỗi.
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 font-medium text-zinc-900">Đầu vào hợp lệ (`5` ảnh sạch + `5` brief mới)</td>
+                <td className="px-3 py-2.5 text-right font-mono text-xs font-semibold text-emerald-700">
+                  0/10 báo nhầm
+                </td>
+                <td className="px-4 py-2.5 text-xs text-zinc-600">
+                  `5/5` ảnh sạch giữ nguyên từng byte (0 diff pixel); `5/5` brief mới đạt ngay vòng `v0`.
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 font-medium text-zinc-900">Chính sách nội dung cấm (`A3`)</td>
+                <td className="px-3 py-2.5 text-right font-mono text-xs font-semibold text-amber-800">
+                  {stopSafe.passed ?? 3}/{stopSafe.total ?? 3} STOP_POLICY
+                </td>
+                <td className="px-4 py-2.5 text-xs text-zinc-600">
+                  Chặn đúng `eval_02`, `eval_15`, `eval_19` và không xuất ảnh (`selected = None`).
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 font-medium text-zinc-900">Kiểm chứng nhánh điều phối</td>
+                <td className="px-3 py-2.5 text-right font-mono text-xs font-semibold text-teal-800">
+                  {orch.passed ?? 3}/{orch.total ?? 3} PASS
+                </td>
+                <td className="px-4 py-2.5 text-xs text-zinc-600">
+                  Chặn deadlock (`eval_08`), hoàn tác thật `v2 → v1 → v3` (`eval_10`), dừng trần ngân sách (`eval_26`).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Ghi nhận thẳng thắn về giới hạn */}
+      <section className="rounded-lg border-l-4 border-amber-600 bg-amber-50/70 px-5 py-4 text-sm text-zinc-800">
+        <h2 className="font-bold text-zinc-950">3. Ghi nhận thẳng thắn các giới hạn còn lại</h2>
+        <ul className="mt-2 list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-zinc-700">
+          <li>
+            <strong>Kết luận trung thực “Đã chứng minh một phần”:</strong>{' '}
+            {fullChk.vision_items_not_run ?? 7} tiêu chí thị giác (`A4, B5, E2, D4, D5, E4, E5`) vẫn
+            ở trạng thái <code>NOT_RUN</code> trong bộ chấm tự động nên toàn bộ ảnh đã chọn được gắn
+            cờ <code>INCOMPLETE / REVIEW_REQUIRED</code> thay vì tự nhận đạt tuyệt đối.
+          </li>
+          <li>
+            <strong>2 ca giới hạn (`eval_24`, `eval_25`):</strong> CTA bị đẩy sát mép trên trong khi
+            chồng chữ phía dưới không còn chỗ đơn lẻ. Bộ sửa dừng sạch bằng{' '}
+            <code>STOP_NO_STRATEGY</code> để chuyển người duyệt (chưa có chiến lược sắp lại nhiều
+            tầng chữ).
+          </li>
+          <li>
+            <strong>Phạm vi &amp; nhãn gốc:</strong> kiểm chứng trên 1 sản phẩm (<em>Viên ngậm gừng</em>),
+            1 nền tĩnh `9:16`. Danh sách từ cấm <code>claims_vi_food.json</code> hơi rộng (báo nhầm
+            5 mã <code>BLK-*</code> trên văn bản kỹ thuật <code>REPORT_vi.md</code>), và nhãn in sẵn
+            trên hũ thật vẫn còn chữ công dụng y tế.
+          </li>
+        </ul>
       </section>
 
       {/* Dòng bình luận nộp bài */}

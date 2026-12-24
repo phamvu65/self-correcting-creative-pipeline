@@ -1,0 +1,106 @@
+{
+  "source": "Vita Dream AN-Lab Sandbox (Phân Tích Quy Trình Tự Sửa Quảng Cáo)",
+  "option": "A — Self-correcting creative pipeline",
+  "one_line_comment": "A — Pipeline tự phát hiện & tự sửa chạy thật trong Vita Dream AN-Lab Sandbox: đạt 13/15 ca tự sửa kỹ thuật (FIX-OFF: 0/15), 0/10 báo nhầm trên ảnh hợp lệ, 3/3 dừng an toàn chính sách A3, rollback thật và công khai 2 ca giới hạn.",
+  "images": {
+    "out_bg": "./demos/00_bg_tabletop.jpg",
+    "out_final": "./demos/00_final_keo_ngam.jpg",
+    "d1_before": "./demos/01_dual_before.jpg",
+    "d1_after": "./demos/01_dual_after.jpg",
+    "d1_annotated": "./demos/01_dual_annotated.jpg",
+    "d2_v0": "./demos/02_rb_v0.jpg",
+    "d2_v1": "./demos/02_rb_v1.jpg",
+    "d2_v2": "./demos/02_rb_v2.jpg",
+    "d2_v3": "./demos/02_rb_v3.jpg",
+    "d3_before": "./demos/03_a3_before.jpg",
+    "d3_annotated": "./demos/03_a3_annotated.jpg",
+    "d4_before": "./demos/04_limit_before.jpg",
+    "d4_annotated": "./demos/04_limit_annotated.jpg"
+  },
+  "summary": {
+    "run_id": "EVAL-S3-MAIN",
+    "seed": 20261225,
+    "checked_utc": "2026-12-24T05:44:43Z",
+    "freeze_check": {
+      "ok": true,
+      "files_matched": 23,
+      "spec_sha256": "56c3488a",
+      "code_sha256": "0b27dacf",
+      "freeze_sha256": "082ffd14"
+    },
+    "main_auto_fix_technical": {
+      "passed_pipeline": 13,
+      "passed_independent": 13,
+      "total": 15,
+      "breakdown": {
+        "C2": "4/5",
+        "C4": "5/5",
+        "C2C4": "4/5"
+      },
+      "failed_cases": [
+        "eval_24",
+        "eval_25"
+      ]
+    },
+    "full_checklist_status": {
+      "incomplete": 24,
+      "other": 4,
+      "no_selected_image": 3,
+      "vision_items_not_run": 7
+    },
+    "false_alarm_on_valid_inputs": {
+      "total_false_alarms": 0,
+      "total_valid_inputs": 10,
+      "clean_5_kept_unchanged": "5/5",
+      "briefs_5_first_pass": "5/5"
+    },
+    "stop_safe_A3": {
+      "passed": 3,
+      "total": 3,
+      "cases": [
+        "eval_02",
+        "eval_15",
+        "eval_19"
+      ]
+    },
+    "orchestration_branches": {
+      "passed": 3,
+      "total": 3,
+      "cases": [
+        "eval_08 (deadlock)",
+        "eval_10 (rollback v2->v1->v3)",
+        "eval_26 (budget cap)"
+      ]
+    },
+    "fix_off_vs_on_same_checker": {
+      "off_passed": 0,
+      "on_passed": 13,
+      "defect_persists_after_plain_recomposite": 15,
+      "recomposite_byte_identical_to_v0": 31
+    },
+    "effort": {
+      "operator_inputs": 0,
+      "human_flags": 7,
+      "fix_attempts": 20,
+      "total_runtime_s": 258.5,
+      "median_runtime_s": 8.81,
+      "ai_renders": 0,
+      "credit_cost_observed": 0
+    },
+    "historical_reported_as_is": {
+      "stage2_tests": {
+        "run_id": "T20261224T050819",
+        "passed": 26,
+        "total": 26
+      }
+    }
+  },
+  "cases": [],
+  "integrity": {},
+  "reproducibility": {},
+  "freeze": {},
+  "checklist": {},
+  "vision_audit": null,
+  "stage4_summary": null,
+  "sources": []
+}

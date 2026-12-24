@@ -1,4 +1,4 @@
-export type TabKey = 'overview' | 'cases' | 'sandbox' | 'integration';
+export type TabKey = 'overview' | 'demos';
 
 interface HeaderProps {
   activeTab: TabKey;
@@ -7,9 +7,7 @@ interface HeaderProps {
 
 const TABS: { key: TabKey; label: string }[] = [
   { key: 'overview', label: 'Tổng quan & Kết quả' },
-  { key: 'cases', label: '4 Tình huống thực tế' },
-  { key: 'sandbox', label: 'Thử nghiệm trực tiếp' },
-  { key: 'integration', label: 'Tích hợp Vita Dream & Mã nguồn' },
+  { key: 'demos', label: 'Tình huống Demo thật' },
 ];
 
 export function Header({ activeTab, onTabChange }: HeaderProps) {
@@ -19,23 +17,22 @@ export function Header({ activeTab, onTabChange }: HeaderProps) {
         <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-zinc-950">
-              DreamGuard — Tự phát hiện &amp; sửa lỗi ấn phẩm AI
+              Hệ thống tự phát hiện &amp; sửa lỗi ấn phẩm AI
             </h1>
             <p className="mt-1 text-sm text-zinc-600">
-              Phương án A (Self-correcting creative pipeline) cho{' '}
+              Phương án A (Self-correcting creative pipeline) · Chạy thật trong Sandbox{' '}
               <a
                 href="https://dream.vita.day/"
                 target="_blank"
                 rel="noreferrer"
                 className="font-medium text-teal-700 underline underline-offset-2 hover:text-teal-800"
               >
-                Vita Dream
-              </a>{' '}
-              · Kiểm định pixel thật bằng OpenCV + Windows WinRT OCR
+                Vita Dream (AN-Lab)
+              </a>
             </p>
           </div>
           <span className="inline-flex w-fit items-center rounded border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-xs font-semibold text-teal-800">
-            Option A · Đo thật 100%
+            Option A · Kết quả thật từ AN-Lab
           </span>
         </div>
 
